@@ -26,7 +26,10 @@ vec3 skyAmbientColor() {
     vec3 up = atmosphere(vec3(0.0, 1.0, 0.0), s, rainStrength);
     vec3 side = atmosphere(normalize(vec3(0.3, 0.25, 0.9)), s, rainStrength);
     vec3 night = vec3(0.02, 0.03, 0.06) * NIGHT_BRIGHTNESS;
-    return (up * 0.45 + side * 0.4 + night) * SKY_AMBIENT;
+    vec3 amb = up * 0.45 + side * 0.4 + night;
+    // skylight scattered through foliage loses most of its blue: keep ambient fairly neutral
+    amb = mix(amb, vec3(luma(amb)) * vec3(1.0, 1.02, 0.95), 0.4);
+    return amb * SKY_AMBIENT;
 }
 
 vec3 blockLightColor(float lm) {

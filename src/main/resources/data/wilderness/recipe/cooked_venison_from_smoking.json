@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "wilderness:raw_venison"
+  },
+  "result": {
+    "id": "wilderness:cooked_venison"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

@@ -494,7 +494,7 @@ def cross_plant(seed, kind, size=64):
                 nx, ny = nx / l, ny / l
                 pl = big * 0.13 * (1 - t) ** 0.7 + ss
                 g = int(100 + 60 * r.random())
-                col = (int(g * 0.45), g, int(g * 0.25), 255)
+                col = (int(g * 0.5), int(g * 0.78), int(g * 0.36), 255)
                 for side in (-1, 1):
                     qx, qy = px - ny * side * pl, py + nx * side * pl
                     d.polygon([(px, py), (qx + nx * ss * 2, qy + ny * ss * 2), (qx, qy), (px + nx * ss * 3, py + ny * ss * 3)], fill=col)

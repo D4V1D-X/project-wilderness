@@ -53,13 +53,13 @@ void main() {
 #ifdef AUTO_EXPOSURE
     float eyeSky = float(eyeBrightnessSmooth.y) / 240.0;
     // under a dense canopy or indoors the eye adapts, but never fully - forests stay moody
-    float adapt = mix(1.0, 1.7, (1.0 - eyeSky) * day);
+    float adapt = mix(1.0, 2.3, (1.0 - eyeSky) * day);
     float nightAdapt = mix(1.8, 1.0, day);
     exposure *= adapt * nightAdapt;
 #endif
     exposure *= 1.0 + nightVision * 3.0;
     exposure *= 1.0 - blindness * 0.9;
-    color *= exposure * 0.85;
+    color *= exposure * 0.78;
 
     // ---- colour temperature & tonemap ----
     color *= vec3(1.0 + COLOR_TEMPERATURE * 0.08, 1.0, 1.0 - COLOR_TEMPERATURE * 0.08);

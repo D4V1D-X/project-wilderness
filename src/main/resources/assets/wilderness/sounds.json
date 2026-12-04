@@ -1,0 +1,115 @@
+{
+  "ambient.wind_trees": {
+    "sounds": [
+      {
+        "name": "wilderness:ambient/wind_trees",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.rain_leaves": {
+    "sounds": [
+      {
+        "name": "wilderness:ambient/rain_leaves",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.crickets": {
+    "sounds": [
+      {
+        "name": "wilderness:ambient/crickets",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.bird": {
+    "sounds": [
+      "wilderness:ambient/bird_warbler_0",
+      "wilderness:ambient/bird_warbler_1",
+      "wilderness:ambient/bird_thrush_2",
+      "wilderness:ambient/bird_thrush_3",
+      "wilderness:ambient/bird_cuckoo_4",
+      "wilderness:ambient/bird_crow_5",
+      "wilderness:ambient/bird_woodpecker_6"
+    ],
+    "subtitle": "subtitles.wilderness.bird"
+  },
+  "ambient.owl": {
+    "sounds": [
+      "wilderness:ambient/owl_0",
+      "wilderness:ambient/owl_1"
+    ],
+    "subtitle": "subtitles.wilderness.owl"
+  },
+  "ambient.tree_creak": {
+    "sounds": [
+      "wilderness:ambient/creak_0",
+      "wilderness:ambient/creak_1",
+      "wilderness:ambient/creak_2"
+    ],
+    "subtitle": "subtitles.wilderness.tree_creak"
+  },
+  "ambient.branch_snap": {
+    "sounds": [
+      "wilderness:ambient/branch_snap_0",
+      "wilderness:ambient/branch_snap_1",
+      "wilderness:ambient/branch_snap_2"
+    ],
+    "subtitle": "subtitles.wilderness.branch_snap"
+  },
+  "tree.chop": {
+    "sounds": [
+      "wilderness:tree/chop_0",
+      "wilderness:tree/chop_1",
+      "wilderness:tree/chop_2"
+    ],
+    "subtitle": "subtitles.wilderness.chop"
+  },
+  "tree.creak": {
+    "sounds": [
+      "wilderness:ambient/creak_0",
+      "wilderness:ambient/creak_1",
+      "wilderness:ambient/creak_2"
+    ],
+    "subtitle": "subtitles.wilderness.tree_creak"
+  },
+  "tree.fall": {
+    "sounds": [
+      "wilderness:tree/fall_0",
+      "wilderness:tree/fall_1"
+    ],
+    "subtitle": "subtitles.wilderness.tree_fall"
+  },
+  "entity.deer.ambient": {
+    "sounds": [
+      "wilderness:entity/deer_call"
+    ],
+    "subtitle": "subtitles.wilderness.deer"
+  },
+  "entity.deer.hurt": {
+    "sounds": [
+      "wilderness:entity/deer_hurt"
+    ],
+    "subtitle": "subtitles.wilderness.deer_hurt"
+  },
+  "entity.bear.ambient": {
+    "sounds": [
+      "wilderness:entity/bear_growl_0",
+      "wilderness:entity/bear_growl_1"
+    ],
+    "subtitle": "subtitles.wilderness.bear"
+  },
+  "entity.bear.angry": {
+    "sounds": [
+      "wilderness:entity/bear_roar"
+    ],
+    "subtitle": "subtitles.wilderness.bear_roar"
+  },
+  "player.drink": {
+    "sounds": [
+      "wilderness:player/drink"
+    ],
+    "subtitle": "subtitles.wilderness.drink"
+  }
+}

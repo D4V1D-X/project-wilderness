@@ -171,9 +171,9 @@ void main() {
 
     // ---- indirect ----
     float occlusion = ao * ssao(viewPos, n, dither);
-    vec3 skyAmb = skyAmbientColor() * pow(lm.y, 2.4) * (flatLit ? 1.0 : (0.75 + 0.25 * wn.y));
+    vec3 skyAmb = skyAmbientColor() * pow(lm.y, flatLit ? 1.5 : 2.0) * (flatLit ? 1.0 : (0.75 + 0.25 * wn.y));
     // forest bounce: green-tinted fill under canopy during the day
-    skyAmb += vec3(0.04, 0.06, 0.03) * lm.y * smoothstep(0.0, 0.3, sunDir.y) * (1.0 - lm.y);
+    skyAmb += vec3(0.10, 0.13, 0.06) * smoothstep(0.05, 0.4, lm.y) * smoothstep(0.0, 0.3, sunDir.y) * (1.0 - lm.y * 0.7) * (1.0 - rainStrength * 0.5);
     vec3 block = blockLightColor(lm.x);
     vec3 minLight = vec3(0.0035, 0.004, 0.005) * (isEyeInWater == 1 ? 2.0 : 1.0);
     vec3 indirect = (skyAmb + block + minLight) * occlusion;

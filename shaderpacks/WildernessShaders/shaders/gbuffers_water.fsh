@@ -53,11 +53,11 @@ void main() {
         if (isEyeInWater == 1) wn = -wn;
         vec3 n = normalize(mat3(gbufferModelView) * wn);
         float nv = max(dot(n, -viewDir), 0.0);
-        float fresnel = 0.02 + 0.98 * pow(1.0 - nv, 5.0);
+        float fresnel = 0.02 + 0.98 * pow(1.0 - nv, 5.0) * 0.85;
 
         vec3 sunDir = worldSunDir();
         vec3 r = reflect(worldDir, wn);
-        vec3 sky = atmosphere(r, sunDir, rainStrength) * smoothstep(0.0, 0.8, lmcoord.y);
+        vec3 sky = atmosphere(r, sunDir, rainStrength) * smoothstep(0.0, 0.8, lmcoord.y) * 0.7;
         vec4 cl = clouds(r, sunDir, rainStrength, frameTimeCounter);
         sky = mix(sky, cl.rgb, cl.a * smoothstep(0.0, 0.8, lmcoord.y));
         vec3 playerPos = worldPos - cameraPosition;
@@ -68,7 +68,7 @@ void main() {
         vec3 tint = toLinear(glcolor.rgb);
         vec3 body = tint * vec3(0.05, 0.11, 0.12) * (skyAmbientColor() * pow(lmcoord.y, 2.0) + directLightColor() * 0.15 * sh + blockLightColor(lmcoord.x));
         vec3 col = mix(body, sky, fresnel) + spec;
-        float alpha = mix(0.55, 1.0, fresnel);
+        float alpha = mix(0.62, 1.0, fresnel);
         outColor = vec4(col, alpha);
         outNormal = vec4(encodeNormal(n), 0.0, 1.0);
         outLight = vec4(lmcoord, float(MAT_WATER) / 255.0, fresnel);

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "wilderness:leaf_litter",
+    "wilderness:needle_litter",
+    "wilderness:forest_soil",
+    "wilderness:forest_moss"
+  ]
+}

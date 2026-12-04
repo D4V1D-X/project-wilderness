@@ -14,7 +14,7 @@ vec3 sunlightColor(vec3 sunDir, float rain) {
     vec3 golden = vec3(1.0, 0.55, 0.25);
     vec3 c = mix(golden, noon, horizon);
     c *= smoothstep(-0.07, 0.06, e);
-    return c * (1.0 - rain * 0.75) * 3.2 * SUN_INTENSITY;
+    return c * (1.0 - rain * 0.75) * 2.7 * SUN_INTENSITY;
 }
 
 vec3 moonlightColor(vec3 moonDir, float rain) {

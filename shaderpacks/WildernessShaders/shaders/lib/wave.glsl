@@ -50,5 +50,5 @@ vec3 waterNormal(vec2 p, float time) {
     float h0 = waterHeight(p, time);
     float hx = waterHeight(p + vec2(e, 0.0), time);
     float hz = waterHeight(p + vec2(0.0, e), time);
-    return normalize(vec3(-(hx - h0) / e * 0.18, 1.0, -(hz - h0) / e * 0.18));
+    return normalize(vec3(-(hx - h0) / e * 0.32, 1.0, -(hz - h0) / e * 0.32));
 }

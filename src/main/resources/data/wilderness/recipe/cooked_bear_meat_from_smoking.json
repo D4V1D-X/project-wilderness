@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "wilderness:raw_bear_meat"
+  },
+  "result": {
+    "id": "wilderness:cooked_bear_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}
