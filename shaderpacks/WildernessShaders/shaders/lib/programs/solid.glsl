@@ -41,10 +41,16 @@ void main() {
     else if (id == 10002.0 || id == 10003.0 || id == 10013.0) material = MAT_PLANT;
     else if (id == 10006.0) material = MAT_EMISSIVE;
     else if (id == 10007.0) material = MAT_GROUND;
+    else if (id == 10030.0) material = MAT_PLANT;
     if (id >= 10001.0 && id <= 10013.0 && id != 10004.0 && id != 10006.0 && id != 10007.0) {
         vec3 playerPos = (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz;
         vec3 worldPos = playerPos + cameraPosition;
         playerPos += vegetationWave(worldPos, id, texcoord, mc_midTexCoord, frameTimeCounter, rainStrength);
+        viewPos = (gbufferModelView * vec4(playerPos, 1.0)).xyz;
+    }
+    if (id == 10030.0) {
+        vec3 playerPos = (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz;
+        playerPos += grassWave(playerPos + cameraPosition, at_midBlock.xyz, frameTimeCounter, rainStrength);
         viewPos = (gbufferModelView * vec4(playerPos, 1.0)).xyz;
     }
     if (id == 10020.0) {

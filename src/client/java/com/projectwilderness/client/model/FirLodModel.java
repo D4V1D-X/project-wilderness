@@ -23,9 +23,11 @@ import org.jetbrains.annotations.Nullable;
  */
 public class FirLodModel implements BakedModel {
     private final BakedModel[] lods;
+    private final FirLodTracker.Kind kind;
 
-    public FirLodModel(BakedModel[] lods) {
+    public FirLodModel(BakedModel[] lods, FirLodTracker.Kind kind) {
         this.lods = lods;
+        this.kind = kind;
     }
 
     @Override
@@ -36,7 +38,7 @@ public class FirLodModel implements BakedModel {
     @Override
     public void emitBlockQuads(BlockAndTintGetter blockView, BlockState state, BlockPos pos, Supplier<RandomSource> randomSupplier,
                                RenderContext context) {
-        int lod = FirLodTracker.lodForBlock(pos);
+        int lod = FirLodTracker.lodForBlock(pos, kind);
         context.bakedModelConsumer().accept(lods[Math.min(lod, lods.length - 1)], state);
     }
 

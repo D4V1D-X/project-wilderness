@@ -22,7 +22,14 @@ public final class FirLodTracker {
     private FirLodTracker() {
     }
 
+    /** What kind of model asks: trees switch detail later than grass. */
+    public enum Kind { TREE, GRASS }
+
+    /** Section -> distance bucket it was meshed in (the union of all kinds' LOD thresholds). */
     private static final Map<Long, Integer> BUILT = new ConcurrentHashMap<>();
+    private static final double[] TREE_BANDS = {24, 56, 112};
+    private static final double[] GRASS_BANDS = {16, 36, 72};
+    private static final double[] ALL_BANDS = {16, 24, 36, 56, 72, 112};
     private static volatile double camX, camY, camZ;
     private static int tick;
 
@@ -38,18 +45,22 @@ public final class FirLodTracker {
         };
     }
 
-    static int lodFor(double dist) {
+    private static int band(double dist, double[] bands) {
         double s = scale();
-        if (dist < 24 * s) {
-            return 0;
+        for (int i = 0; i < bands.length; i++) {
+            if (dist < bands[i] * s) {
+                return i;
+            }
         }
-        if (dist < 56 * s) {
-            return 1;
-        }
-        if (dist < 112 * s) {
-            return 2;
-        }
-        return 3;
+        return bands.length;
+    }
+
+    static int lodFor(double dist, Kind kind) {
+        return band(dist, kind == Kind.GRASS ? GRASS_BANDS : TREE_BANDS);
+    }
+
+    static int bucketFor(double dist) {
+        return band(dist, ALL_BANDS);
     }
 
     private static double distToSection(long section) {
@@ -59,11 +70,11 @@ public final class FirLodTracker {
     }
 
     /** Called from chunk meshing threads for every fir block. */
-    static int lodForBlock(BlockPos pos) {
+    static int lodForBlock(BlockPos pos, Kind kind) {
         long section = SectionPos.asLong(pos.getX() >> 4, pos.getY() >> 4, pos.getZ() >> 4);
-        int lod = lodFor(distToSection(section));
-        BUILT.put(section, lod);
-        return lod;
+        double d = distToSection(section);
+        BUILT.put(section, bucketFor(d));
+        return lodFor(d, kind);
     }
 
     /** Forces every fir section to re-mesh (after the detail setting changes). */
@@ -97,7 +108,7 @@ public final class FirLodTracker {
                 it.remove();
                 continue;
             }
-            int want = lodFor(d);
+            int want = bucketFor(d);
             if (want != e.getValue()) {
                 e.setValue(want);
                 mc.levelRenderer.setSectionDirty(SectionPos.x(s), SectionPos.y(s), SectionPos.z(s));

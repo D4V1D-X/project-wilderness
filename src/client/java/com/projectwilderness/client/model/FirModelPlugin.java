@@ -1,7 +1,6 @@
 package com.projectwilderness.client.model;
 
 import com.projectwilderness.WildernessMod;
-import com.projectwilderness.tree.FirTreeData;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -52,32 +51,39 @@ public final class FirModelPlugin {
 
     private static final ResourceLocation BARK = WildernessMod.id("block/fir_bark");
     private static final ResourceLocation BRANCHES = WildernessMod.id("block/fir_branches");
+    private static final ResourceLocation GRASS = WildernessMod.id("block/grass_blade");
 
     public static void register() {
         PreparableModelLoadingPlugin.register(FirModelPlugin::load, FirModelPlugin::init);
     }
 
-    /** Key = tree * 8 + lod. All LODs are loaded; the LOD is picked per chunk section by distance. */
-    private static CompletableFuture<Map<Integer, TreeMesh>> load(ResourceManager rm, Executor executor) {
+    /** Every mesh under assets/wilderness/meshes, keyed by file name without extension (e.g. "fir_3_lod1"). */
+    private static CompletableFuture<Map<String, TreeMesh>> load(ResourceManager rm, Executor executor) {
         return CompletableFuture.supplyAsync(() -> {
-            Map<Integer, TreeMesh> out = new java.util.HashMap<>();
-            for (int t = 0; t < FirTreeData.TREES; t++) {
-                for (int lod = 0; lod < FirTreeData.LODS; lod++) {
-                    ResourceLocation id = WildernessMod.id("meshes/fir_" + t + "_lod" + lod + ".bin");
-                    Optional<Resource> res = rm.getResource(id);
-                    if (res.isEmpty()) {
-                        WildernessMod.LOGGER.warn("Missing fir mesh {}", id);
-                        continue;
-                    }
-                    try (InputStream in = res.get().open()) {
-                        out.put(t * 8 + lod, read(in));
-                    } catch (IOException e) {
-                        WildernessMod.LOGGER.error("Could not read fir mesh {}", id, e);
-                    }
+            Map<String, TreeMesh> out = new java.util.HashMap<>();
+            Map<ResourceLocation, Resource> found = rm.listResources("meshes", id -> id.getNamespace().equals(WildernessMod.MOD_ID)
+                    && id.getPath().endsWith(".bin"));
+            for (Map.Entry<ResourceLocation, Resource> e : found.entrySet()) {
+                String path = e.getKey().getPath();
+                String name = path.substring(path.lastIndexOf('/') + 1, path.length() - 4);
+                try (InputStream in = e.getValue().open()) {
+                    out.put(name, read(in));
+                } catch (IOException ex) {
+                    WildernessMod.LOGGER.error("Could not read mesh {}", e.getKey(), ex);
                 }
             }
+            WildernessMod.LOGGER.info("Loaded {} model meshes", out.size());
             return out;
         }, executor);
+    }
+
+    private static List<List<Tri>> lods(Map<String, TreeMesh> meshes, String prefix, int slice) {
+        List<List<Tri>> perLod = new ArrayList<>();
+        for (int lod = 0; lod < 4; lod++) {
+            TreeMesh mesh = meshes.get(prefix + "_lod" + lod);
+            perLod.add(mesh != null && slice < mesh.slices().size() ? mesh.slices().get(slice) : List.of());
+        }
+        return perLod;
     }
 
     static TreeMesh read(InputStream raw) throws IOException {
@@ -111,10 +117,23 @@ public final class FirModelPlugin {
         return new TreeMesh(list);
     }
 
-    private static void init(Map<Integer, TreeMesh> meshes, ModelLoadingPlugin.Context ctx) {
+    private static void init(Map<String, TreeMesh> meshes, ModelLoadingPlugin.Context ctx) {
         ctx.resolveModel().register(c -> {
             ResourceLocation id = c.id();
-            if (!id.getNamespace().equals(WildernessMod.MOD_ID) || !id.getPath().startsWith("block/fir_tree_")) {
+            if (!id.getNamespace().equals(WildernessMod.MOD_ID)) {
+                return null;
+            }
+            String path = id.getPath();
+            // scanned-blade grass tufts (POLYSCAN grass pack): block/grass_tuft_N, block/tall_grass_tuft_N
+            if (path.startsWith("block/tall_grass_tuft_")) {
+                String v = path.substring("block/tall_grass_tuft_".length());
+                return new SliceModel(lods(meshes, "tall_grass_" + v, 0), GRASS, GRASS, 0, FirLodTracker.Kind.GRASS);
+            }
+            if (path.startsWith("block/grass_tuft_")) {
+                String v = path.substring("block/grass_tuft_".length());
+                return new SliceModel(lods(meshes, "grass_" + v, 0), GRASS, GRASS, 0, FirLodTracker.Kind.GRASS);
+            }
+            if (!path.startsWith("block/fir_tree_")) {
                 return null;
             }
             // block/fir_tree_<t>_s<k>
@@ -124,23 +143,26 @@ public final class FirModelPlugin {
             }
             int t = Integer.parseInt(p[0]);
             int k = Integer.parseInt(p[1]);
-            List<List<Tri>> perLod = new ArrayList<>();
-            for (int lod = 0; lod < FirTreeData.LODS; lod++) {
-                TreeMesh mesh = meshes.get(t * 8 + lod);
-                perLod.add(mesh != null && k < mesh.slices().size() ? mesh.slices().get(k) : List.of());
-            }
-            return new SliceModel(t, perLod);
+            return new SliceModel(lods(meshes, "fir_" + t, k), BRANCHES, WildernessMod.id("block/fir_billboard_" + t), -1,
+                    FirLodTracker.Kind.TREE);
         });
     }
 
     /** Unbaked model for one slice. */
+    /** Unbaked model for one slice; material 0 = bark, 1 = foliage sprite, 2 = billboard sprite. */
     static final class SliceModel implements UnbakedModel {
-        private final int tree;
         private final List<List<Tri>> lods;
+        private final ResourceLocation foliage;
+        private final ResourceLocation billboardId;
+        private final int tint;
+        private final FirLodTracker.Kind kind;
 
-        SliceModel(int tree, List<List<Tri>> lods) {
-            this.tree = tree;
+        SliceModel(List<List<Tri>> lods, ResourceLocation foliage, ResourceLocation billboard, int tint, FirLodTracker.Kind kind) {
             this.lods = lods;
+            this.foliage = foliage;
+            this.billboardId = billboard;
+            this.tint = tint;
+            this.kind = kind;
         }
 
         @Override
@@ -155,8 +177,8 @@ public final class FirModelPlugin {
         @Override
         public BakedModel bake(ModelBaker baker, Function<Material, TextureAtlasSprite> sprites, ModelState state) {
             TextureAtlasSprite bark = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, BARK));
-            TextureAtlasSprite branches = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, BRANCHES));
-            TextureAtlasSprite billboard = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, WildernessMod.id("block/fir_billboard_" + tree)));
+            TextureAtlasSprite branches = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, foliage));
+            TextureAtlasSprite billboard = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, billboardId));
             Map<Direction, List<BakedQuad>> culled = new EnumMap<>(Direction.class);
             for (Direction d : Direction.values()) {
                 culled.put(d, List.of());
@@ -167,18 +189,19 @@ public final class FirModelPlugin {
                 List<BakedQuad> quads = new ArrayList<>(tris.size() * 2);
                 for (Tri t : tris) {
                     TextureAtlasSprite s = t.material() == 0 ? bark : t.material() == 1 ? branches : billboard;
-                    quads.add(quad(t.v(), s, false));
+                    quads.add(quad(t.v(), s, false, tint));
                     if (t.material() != 0) {
-                        // needle cards and billboards are double sided
-                        quads.add(quad(t.v(), s, true));
+                        // needle cards, grass blades and billboards are double sided
+                        quads.add(quad(t.v(), s, true, tint));
                     }
                 }
-                baked[lod] = new SimpleBakedModel(quads, culled, false, true, false, bark, ItemTransforms.NO_TRANSFORMS, ItemOverrides.EMPTY);
+                baked[lod] = new SimpleBakedModel(quads, culled, false, true, false, kind == FirLodTracker.Kind.GRASS ? branches : bark,
+                        ItemTransforms.NO_TRANSFORMS, ItemOverrides.EMPTY);
             }
-            return new FirLodModel(baked);
+            return new FirLodModel(baked, kind);
         }
 
-        private static BakedQuad quad(float[] v, TextureAtlasSprite sprite, boolean flip) {
+        private static BakedQuad quad(float[] v, TextureAtlasSprite sprite, boolean flip, int tint) {
             int[] order = flip ? new int[]{0, 2, 1, 1} : new int[]{0, 1, 2, 2};
             int[] data = new int[32];
             float sign = flip ? -1f : 1f;
@@ -205,7 +228,7 @@ public final class FirModelPlugin {
                 int pz = (int) (v[src + 7] * 127f * sign) & 0xFF;
                 data[o + 7] = px | py << 8 | pz << 16;
             }
-            return new BakedQuad(data, -1, dir, sprite, true);
+            return new BakedQuad(data, tint, dir, sprite, true);
         }
     }
 }

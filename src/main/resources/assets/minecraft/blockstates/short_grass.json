@@ -1,0 +1,262 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "wilderness:block/grass_tuft_0",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_0",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_0",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_0",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_1",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_1",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_1",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_1",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_2",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_2",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_2",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_2",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_3",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_3",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_3",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_3",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_4",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_4",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_4",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_4",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_5",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_5",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_5",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_5",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_6",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_6",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_6",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_6",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_7",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_7",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_7",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_7",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_8",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_8",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_8",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_8",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_9",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_9",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_9",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_9",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_10",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_10",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_10",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_10",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_11",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_11",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_11",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_11",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_12",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_12",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_12",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_12",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_13",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_13",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_13",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_13",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_14",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_14",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_14",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_14",
+        "y": 270
+      },
+      {
+        "model": "wilderness:block/grass_tuft_15",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/grass_tuft_15",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/grass_tuft_15",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/grass_tuft_15",
+        "y": 270
+      }
+    ]
+  }
+}

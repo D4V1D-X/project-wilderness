@@ -63,3 +63,9 @@ vec3 modelTreeWave(vec3 worldPos, vec3 midBlock, float time, float rain) {
     float w = smoothstep(0.25, 2.2, r);
     return windOffset(worldPos, w * 1.3, time, rain);
 }
+
+// Grass tufts: height of the vertex above the block floor comes from at_midBlock (offset to block centre).
+vec3 grassWave(vec3 worldPos, vec3 midBlock, float time, float rain) {
+    float h = clamp(0.5 - midBlock.y / 64.0, 0.0, 2.0);
+    return windOffset(worldPos, pow(h, 1.4) * 1.6, time, rain);
+}

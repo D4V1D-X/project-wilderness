@@ -34,6 +34,17 @@ void main() {
         playerPos += modelTreeWave(playerPos + cameraPosition, at_midBlock.xyz, frameTimeCounter, rainStrength);
         sv = shadowModelView * vec4(playerPos, 1.0);
     }
+    if (id == 10030.0) {
+        vec3 playerPos = (shadowModelViewInverse * sv).xyz;
+        // grass only casts shadows near the camera (decided per block so a tuft is all-or-nothing)
+        vec3 blockCentre = playerPos + at_midBlock.xyz / 64.0;
+        if (length(blockCentre) > 20.0) {
+            gl_Position = vec4(10.0, 10.0, 10.0, 1.0);
+            return;
+        }
+        playerPos += grassWave(playerPos + cameraPosition, at_midBlock.xyz, frameTimeCounter, rainStrength);
+        sv = shadowModelView * vec4(playerPos, 1.0);
+    }
     gl_Position = gl_ProjectionMatrix * sv;
     gl_Position.xyz = distortShadow(gl_Position.xyz);
 }
