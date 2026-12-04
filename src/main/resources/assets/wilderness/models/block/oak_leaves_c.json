@@ -1,0 +1,6 @@
+{
+  "parent": "wilderness:block/template/leaf_cluster_c",
+  "textures": {
+    "leaves": "wilderness:block/oak_leaves"
+  }
+}

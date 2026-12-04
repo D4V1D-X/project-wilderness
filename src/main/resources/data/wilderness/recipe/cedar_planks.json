@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "wilderness:cedar_log"
+    }
+  ],
+  "result": {
+    "id": "wilderness:cedar_planks",
+    "count": 4
+  }
+}

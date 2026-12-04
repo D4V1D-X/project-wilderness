@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "wilderness:oak_planks",
+    "wilderness:birch_planks",
+    "wilderness:maple_planks",
+    "wilderness:pine_planks",
+    "wilderness:spruce_planks",
+    "wilderness:cedar_planks",
+    "wilderness:redwood_planks",
+    "wilderness:dead_planks"
+  ]
+}

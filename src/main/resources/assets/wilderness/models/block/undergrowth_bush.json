@@ -1,0 +1,6 @@
+{
+  "parent": "wilderness:block/template/bush",
+  "textures": {
+    "leaves": "wilderness:block/bush_leaves"
+  }
+}

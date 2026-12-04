@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "wilderness:block/cedar_log_top",
+    "side": "wilderness:block/cedar_bark"
+  }
+}

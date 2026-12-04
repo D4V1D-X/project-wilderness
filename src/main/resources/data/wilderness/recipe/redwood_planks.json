@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "wilderness:redwood_log"
+    }
+  ],
+  "result": {
+    "id": "wilderness:redwood_planks",
+    "count": 4
+  }
+}

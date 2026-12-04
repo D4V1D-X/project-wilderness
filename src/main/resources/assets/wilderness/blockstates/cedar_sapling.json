@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "wilderness:block/cedar_sapling"
+    },
+    "stage=1": {
+      "model": "wilderness:block/cedar_sapling"
+    },
+    "stage=2": {
+      "model": "wilderness:block/cedar_sapling"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "wilderness:block/template/branch_core_r1",
+  "textures": {
+    "bark": "wilderness:block/birch_bark"
+  }
+}

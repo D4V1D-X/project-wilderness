@@ -1,0 +1,6 @@
+{
+  "parent": "wilderness:block/template/branch_arm_east_r4",
+  "textures": {
+    "bark": "wilderness:block/pine_bark"
+  }
+}

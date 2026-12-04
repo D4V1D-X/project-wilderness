@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "wilderness:oak_sapling",
+    "wilderness:birch_sapling",
+    "wilderness:maple_sapling",
+    "wilderness:pine_sapling",
+    "wilderness:spruce_sapling",
+    "wilderness:cedar_sapling",
+    "wilderness:redwood_sapling"
+  ]
+}

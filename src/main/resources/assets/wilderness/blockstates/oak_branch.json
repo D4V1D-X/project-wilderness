@@ -1,0 +1,438 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "radius": "1"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/core_r1"
+      }
+    },
+    {
+      "when": {
+        "radius": "1",
+        "north": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_north_r1"
+      }
+    },
+    {
+      "when": {
+        "radius": "1",
+        "east": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_east_r1"
+      }
+    },
+    {
+      "when": {
+        "radius": "1",
+        "south": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_south_r1"
+      }
+    },
+    {
+      "when": {
+        "radius": "1",
+        "west": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_west_r1"
+      }
+    },
+    {
+      "when": {
+        "radius": "1",
+        "up": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_up_r1"
+      }
+    },
+    {
+      "when": {
+        "radius": "1",
+        "down": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_down_r1"
+      }
+    },
+    {
+      "when": {
+        "radius": "2"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/core_r2"
+      }
+    },
+    {
+      "when": {
+        "radius": "2",
+        "north": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_north_r2"
+      }
+    },
+    {
+      "when": {
+        "radius": "2",
+        "east": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_east_r2"
+      }
+    },
+    {
+      "when": {
+        "radius": "2",
+        "south": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_south_r2"
+      }
+    },
+    {
+      "when": {
+        "radius": "2",
+        "west": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_west_r2"
+      }
+    },
+    {
+      "when": {
+        "radius": "2",
+        "up": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_up_r2"
+      }
+    },
+    {
+      "when": {
+        "radius": "2",
+        "down": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_down_r2"
+      }
+    },
+    {
+      "when": {
+        "radius": "3"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/core_r3"
+      }
+    },
+    {
+      "when": {
+        "radius": "3",
+        "north": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_north_r3"
+      }
+    },
+    {
+      "when": {
+        "radius": "3",
+        "east": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_east_r3"
+      }
+    },
+    {
+      "when": {
+        "radius": "3",
+        "south": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_south_r3"
+      }
+    },
+    {
+      "when": {
+        "radius": "3",
+        "west": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_west_r3"
+      }
+    },
+    {
+      "when": {
+        "radius": "3",
+        "up": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_up_r3"
+      }
+    },
+    {
+      "when": {
+        "radius": "3",
+        "down": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_down_r3"
+      }
+    },
+    {
+      "when": {
+        "radius": "4"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/core_r4"
+      }
+    },
+    {
+      "when": {
+        "radius": "4",
+        "north": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_north_r4"
+      }
+    },
+    {
+      "when": {
+        "radius": "4",
+        "east": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_east_r4"
+      }
+    },
+    {
+      "when": {
+        "radius": "4",
+        "south": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_south_r4"
+      }
+    },
+    {
+      "when": {
+        "radius": "4",
+        "west": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_west_r4"
+      }
+    },
+    {
+      "when": {
+        "radius": "4",
+        "up": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_up_r4"
+      }
+    },
+    {
+      "when": {
+        "radius": "4",
+        "down": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_down_r4"
+      }
+    },
+    {
+      "when": {
+        "radius": "5"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/core_r5"
+      }
+    },
+    {
+      "when": {
+        "radius": "5",
+        "north": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_north_r5"
+      }
+    },
+    {
+      "when": {
+        "radius": "5",
+        "east": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_east_r5"
+      }
+    },
+    {
+      "when": {
+        "radius": "5",
+        "south": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_south_r5"
+      }
+    },
+    {
+      "when": {
+        "radius": "5",
+        "west": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_west_r5"
+      }
+    },
+    {
+      "when": {
+        "radius": "5",
+        "up": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_up_r5"
+      }
+    },
+    {
+      "when": {
+        "radius": "5",
+        "down": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_down_r5"
+      }
+    },
+    {
+      "when": {
+        "radius": "6"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/core_r6"
+      }
+    },
+    {
+      "when": {
+        "radius": "6",
+        "north": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_north_r6"
+      }
+    },
+    {
+      "when": {
+        "radius": "6",
+        "east": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_east_r6"
+      }
+    },
+    {
+      "when": {
+        "radius": "6",
+        "south": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_south_r6"
+      }
+    },
+    {
+      "when": {
+        "radius": "6",
+        "west": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_west_r6"
+      }
+    },
+    {
+      "when": {
+        "radius": "6",
+        "up": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_up_r6"
+      }
+    },
+    {
+      "when": {
+        "radius": "6",
+        "down": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_down_r6"
+      }
+    },
+    {
+      "when": {
+        "radius": "7"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/core_r7"
+      }
+    },
+    {
+      "when": {
+        "radius": "7",
+        "north": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_north_r7"
+      }
+    },
+    {
+      "when": {
+        "radius": "7",
+        "east": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_east_r7"
+      }
+    },
+    {
+      "when": {
+        "radius": "7",
+        "south": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_south_r7"
+      }
+    },
+    {
+      "when": {
+        "radius": "7",
+        "west": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_west_r7"
+      }
+    },
+    {
+      "when": {
+        "radius": "7",
+        "up": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_up_r7"
+      }
+    },
+    {
+      "when": {
+        "radius": "7",
+        "down": "true"
+      },
+      "apply": {
+        "model": "wilderness:block/oak_branch/arm_down_r7"
+      }
+    }
+  ]
+}

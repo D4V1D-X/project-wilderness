@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "wilderness:block/wood_sorrel",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/wood_sorrel",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/wood_sorrel",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/wood_sorrel",
+        "y": 270
+      }
+    ]
+  }
+}

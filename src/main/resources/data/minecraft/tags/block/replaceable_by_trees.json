@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "wilderness:fern_frond",
+    "wilderness:undergrowth_bush",
+    "wilderness:blueberry_bush",
+    "wilderness:brown_mushrooms",
+    "wilderness:fly_agaric",
+    "wilderness:chanterelles",
+    "wilderness:wood_sorrel",
+    "wilderness:dry_branches",
+    "wilderness:small_rock",
+    "wilderness:leaf_litter_layer",
+    "wilderness:needle_litter_layer",
+    "wilderness:moss_layer",
+    "wilderness:pebbles"
+  ]
+}

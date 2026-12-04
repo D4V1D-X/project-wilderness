@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "wilderness:oak_log",
+    "wilderness:birch_log",
+    "wilderness:maple_log",
+    "wilderness:pine_log",
+    "wilderness:spruce_log",
+    "wilderness:cedar_log",
+    "wilderness:redwood_log",
+    "wilderness:dead_log",
+    "wilderness:oak_branch",
+    "wilderness:birch_branch",
+    "wilderness:maple_branch",
+    "wilderness:pine_branch",
+    "wilderness:spruce_branch",
+    "wilderness:cedar_branch",
+    "wilderness:redwood_branch",
+    "wilderness:dead_branch"
+  ]
+}

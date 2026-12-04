@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "wilderness:block/fern_frond",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/fern_frond",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/fern_frond",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/fern_frond",
+        "y": 270
+      }
+    ]
+  }
+}

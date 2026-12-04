@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "wilderness:spruce_log"
+    }
+  ],
+  "result": {
+    "id": "wilderness:spruce_planks",
+    "count": 4
+  }
+}

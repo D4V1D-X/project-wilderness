@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "wilderness:block/brown_mushrooms",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/brown_mushrooms",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/brown_mushrooms",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/brown_mushrooms",
+        "y": 270
+      }
+    ]
+  }
+}

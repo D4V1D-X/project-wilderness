@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "wilderness:block/dead_log"
+    },
+    "axis=z": {
+      "model": "wilderness:block/dead_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "wilderness:block/dead_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

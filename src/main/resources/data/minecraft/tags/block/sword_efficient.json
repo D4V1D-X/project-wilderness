@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "wilderness:oak_leaves",
+    "wilderness:birch_leaves",
+    "wilderness:maple_leaves",
+    "wilderness:pine_leaves",
+    "wilderness:spruce_leaves",
+    "wilderness:cedar_leaves",
+    "wilderness:redwood_leaves",
+    "wilderness:fern_frond",
+    "wilderness:undergrowth_bush",
+    "wilderness:blueberry_bush",
+    "wilderness:brown_mushrooms",
+    "wilderness:fly_agaric",
+    "wilderness:chanterelles",
+    "wilderness:wood_sorrel",
+    "wilderness:dry_branches"
+  ]
+}

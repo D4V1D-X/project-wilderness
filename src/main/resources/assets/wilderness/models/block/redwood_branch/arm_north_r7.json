@@ -1,0 +1,6 @@
+{
+  "parent": "wilderness:block/template/branch_arm_north_r7",
+  "textures": {
+    "bark": "wilderness:block/redwood_bark"
+  }
+}

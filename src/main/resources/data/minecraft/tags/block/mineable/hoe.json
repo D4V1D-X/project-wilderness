@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "wilderness:oak_leaves",
+    "wilderness:birch_leaves",
+    "wilderness:maple_leaves",
+    "wilderness:pine_leaves",
+    "wilderness:spruce_leaves",
+    "wilderness:cedar_leaves",
+    "wilderness:redwood_leaves",
+    "wilderness:undergrowth_bush"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "wilderness:block/dry_branches",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/dry_branches",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/dry_branches",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/dry_branches",
+        "y": 270
+      }
+    ]
+  }
+}

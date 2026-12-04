@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "wilderness:block/blueberry_bush",
+        "y": 0
+      },
+      {
+        "model": "wilderness:block/blueberry_bush",
+        "y": 90
+      },
+      {
+        "model": "wilderness:block/blueberry_bush",
+        "y": 180
+      },
+      {
+        "model": "wilderness:block/blueberry_bush",
+        "y": 270
+      }
+    ]
+  }
+}
