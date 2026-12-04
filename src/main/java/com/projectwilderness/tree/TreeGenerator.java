@@ -239,8 +239,8 @@ public final class TreeGenerator {
         boolean twin = s > 0.7 && r.nextFloat() < 0.25;
         int stems = twin ? 2 : 1;
         for (int k = 0; k < stems; k++) {
-            Vec3 lean = new Vec3(range(r, -0.15, 0.15) + (twin ? (k == 0 ? 0.18 : -0.18) : 0), 1, range(r, -0.15, 0.15));
-            List<Node> trunk = limb(b, o, lean, h * (k == 0 ? 1 : 0.85), trunkR, 0.05, 0.05, -0.01, r);
+            Vec3 lean = new Vec3(range(r, -0.06, 0.06) + (twin ? (k == 0 ? 0.12 : -0.12) : 0), 1, range(r, -0.06, 0.06));
+            List<Node> trunk = limb(b, o, lean, h * (k == 0 ? 1 : 0.85), trunkR, 0.05, 0.012, -0.01, r);
             int n = trunk.size();
             for (int i = (int) (n * 0.35); i < n; i++) {
                 Node node = trunk.get(i);

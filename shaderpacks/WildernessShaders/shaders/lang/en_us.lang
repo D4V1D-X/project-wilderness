@@ -1,0 +1,16 @@
+profile.comment=Quality preset. LOW for older GPUs, HIGH balanced, ULTRA/CINEMATIC for high-end cards (RTX 40/50 series).
+screen.SHADOWS=Shadows
+screen.LIGHT=Lighting
+screen.ATMOSPHERE=Atmosphere & Fog
+screen.WATER=Water & Rain
+screen.VEGETATION=Wind & Vegetation
+screen.CAMERA=Camera & Color
+option.VOLUMETRIC_LIGHT_STEPS=Volumetric Light Quality
+option.VOLUMETRIC_LIGHT_STEPS.comment=Sun shafts through trees and fog. 0 disables.
+option.SHADOW_FILTER_SAMPLES=Shadow Filter Samples
+option.SUBSURFACE_SCATTERING=Leaf Translucency
+option.WET_SURFACES=Wet Surfaces & Puddles
+option.MORNING_FOG=Morning Fog
+option.FOG_DENSITY=Fog Density
+option.NIGHT_BRIGHTNESS=Night Brightness
+option.NIGHT_BRIGHTNESS.comment=Lower values make nights genuinely dark.

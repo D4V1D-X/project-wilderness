@@ -39,12 +39,12 @@
     },
     {
       "from": [
-        -3,
+        -4,
         0,
         8
       ],
       "to": [
-        19,
+        20,
         16,
         8
       ],
@@ -61,21 +61,33 @@
       "shade": true,
       "faces": {
         "north": {
-          "texture": "#leaves"
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#leaves"
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
     {
       "from": [
-        -3,
+        -4,
         0,
         8
       ],
       "to": [
-        19,
+        20,
         16,
         8
       ],
@@ -92,23 +104,35 @@
       "shade": true,
       "faces": {
         "north": {
-          "texture": "#leaves"
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#leaves"
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
     {
       "from": [
-        -3,
+        -4,
         8,
-        -3
+        -4
       ],
       "to": [
-        19,
+        20,
         8,
-        19
+        20
       ],
       "rotation": {
         "origin": [
@@ -123,10 +147,22 @@
       "shade": true,
       "faces": {
         "up": {
-          "texture": "#leaves"
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#leaves"
+          "texture": "#leaves",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     }

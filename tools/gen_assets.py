@@ -74,16 +74,16 @@ def branch_templates():
 
 def leaf_templates():
     """Leaf clusters: a gappy shell plus crossed planes that overhang the block by 3px so canopies look soft."""
-    def plane(axis_angle, y0=0, y1=16, ext=3, tilt=None):
+    def plane(axis_angle, y0=0, y1=16, ext=4, tilt=None):
         el = {"from": [-ext, y0, 8], "to": [16 + ext, y1, 8],
               "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": axis_angle, "rescale": False},
               "shade": True,
-              "faces": {"north": face("#leaves"), "south": face("#leaves")}}
+              "faces": {"north": face("#leaves", [0, 0, 16, 16]), "south": face("#leaves", [0, 0, 16, 16])}}
         if tilt is not None:
             el["rotation"] = {"origin": [8, 8, 8], "axis": "x", "angle": tilt, "rescale": False}
             el["from"] = [-ext, 8, -ext]
             el["to"] = [16 + ext, 8, 16 + ext]
-            el["faces"] = {"up": face("#leaves"), "down": face("#leaves")}
+            el["faces"] = {"up": face("#leaves", [0, 0, 16, 16]), "down": face("#leaves", [0, 0, 16, 16])}
         return el
 
     shell = {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: face("#leaves") for d in DIRS}}
@@ -99,7 +99,7 @@ def leaf_templates():
     # dense undergrowth bush: planes only, slightly lower than a block
     bush = [plane(45, 0, 14, 2), plane(-45, 0, 15, 2), plane(0, 0, 13, 1),
             {"from": [-2, 6, -2], "to": [18, 6, 18], "rotation": {"origin": [8, 8, 8], "axis": "z", "angle": 22.5, "rescale": False},
-             "faces": {"up": face("#leaves"), "down": face("#leaves")}}]
+             "faces": {"up": face("#leaves", [0, 0, 16, 16]), "down": face("#leaves", [0, 0, 16, 16])}}]
     write(f"{A}/models/block/template/bush.json",
           {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": {"particle": "#leaves"}, "elements": bush})
 
@@ -319,7 +319,7 @@ def ground_blocks():
     for ang in (45, -45, 22.5, -22.5):
         fern_el.append({"from": [-2, 0, 8], "to": [18, 15, 8], "shade": False,
                         "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": ang, "rescale": False},
-                        "faces": {"north": face("#cross"), "south": face("#cross")}})
+                        "faces": {"north": face("#cross", [0, 1, 16, 16]), "south": face("#cross", [0, 1, 16, 16])}})
     write(f"{A}/models/block/fern_frond.json", {"parent": "minecraft:block/block", "ambientocclusion": False,
                                                  "textures": {"particle": "wilderness:block/fern_frond", "cross": "wilderness:block/fern_frond"},
                                                  "elements": fern_el})

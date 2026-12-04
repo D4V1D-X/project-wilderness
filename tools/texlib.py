@@ -47,11 +47,15 @@ def band_noise(size, freq, width=0.5, aniso=(1.0, 1.0), seed=0):
     return out
 
 
-def worley(size, npts, seed=0, aniso=(1.0, 1.0), jitter=1.0):
-    """Tileable Worley noise. Returns (F1, F2, cell_id) with distances normalised."""
+def worley(size, npts, seed=0, aniso=(1.0, 1.0), jitter=1.0, warp=0.0):
+    """Tileable Worley noise. Returns (F1, F2, cell_id) with distances normalised.
+    warp > 0 domain-warps the lookup (in pixels) for irregular, organic cell shapes."""
     r = rng(seed)
     pts = r.random((npts, 2)) * size
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float64)
+    if warp > 0:
+        xx = (xx + (fnoise(size, 4.0, seed=seed + 101) - 0.5) * warp) % size
+        yy = (yy + (fnoise(size, 4.0, seed=seed + 102) - 0.5) * warp) % size
     f1 = np.full((size, size), 1e9)
     f2 = np.full((size, size), 1e9)
     cid = np.zeros((size, size), dtype=np.int32)

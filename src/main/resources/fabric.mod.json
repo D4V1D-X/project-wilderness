@@ -4,13 +4,22 @@
   "version": "${version}",
   "name": "Project Wilderness",
   "description": "Environmental realism overhaul: procedural realistic trees, dense forests, ground cover, tree felling, survival, wildlife, ambient audio and a bundled Iris shader pack.",
-  "authors": ["D4V1D-X"],
+  "authors": [
+    "D4V1D-X"
+  ],
   "license": "MIT",
   "icon": "assets/wilderness/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.projectwilderness.WildernessMod"],
-    "client": ["com.projectwilderness.client.WildernessClient"]
+    "main": [
+      "com.projectwilderness.WildernessMod"
+    ],
+    "client": [
+      "com.projectwilderness.client.WildernessClient"
+    ],
+    "preLaunch": [
+      "com.projectwilderness.compat.ShaderPackInstaller"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.16.0",

@@ -64,23 +64,23 @@ def bark_furrowed(seed, dark, mid, light, moss=0.0, furrow_freq=7, depth=1.0):
 
 
 def bark_plated(seed, crack, plate_dark, plate_light, cells=26, aniso=2.2, flake=0.0):
-    """Pine / spruce style: scaly plates separated by deep dark fissures."""
+    """Pine / spruce style: irregular scaly plates separated by narrow, deep fissures."""
     s = BARK
-    f1, f2, cid = worley(s, cells, seed=seed, aniso=(1.0, aniso))
-    edge = np.clip((f2 - f1) * 2.2, 0, 1)
-    plate_h = np.clip(edge * 1.6, 0, 1) ** 0.6
+    f1, f2, cid = worley(s, cells, seed=seed, aniso=(1.0, aniso), warp=s * 0.18)
+    edge = f2 - f1
+    crackmask = 1.0 - np.clip(edge / 0.15, 0, 1) ** 0.6
+    dome = np.clip(1.0 - f1 * 0.9, 0, 1)
     var = rng(seed).random(cells)[cid]
-    detail = fnoise(s, 1.8, seed=seed + 1)
-    flakes = band_noise(s, 30, 0.5, aniso=(1, 1.5), seed=seed + 2)
-    h = norm(plate_h * 0.7 + detail * 0.15 + flakes * 0.15 * (1 + flake))
-    plate_col = ramp(var * 0.6 + detail * 0.4, [(0, plate_dark), (1, plate_light)])
-    col = ramp(edge, [(0, crack), (0.25, crack), (0.55, (0, 0, 0))])  # placeholder
-    t = np.clip((edge - 0.18) * 4, 0, 1)[..., None]
+    detail = fnoise(s, 1.5, aniso=(1.0, 3.0), seed=seed + 1)
+    flakes = band_noise(s, 26, 0.6, aniso=(1.0, 1.8), seed=seed + 2)
+    layers = band_noise(s, 12, 0.5, aniso=(3.0, 1.0), seed=seed + 3)
+    plate_val = np.clip(var * 0.35 + detail * 0.4 + flakes * 0.25 * (0.5 + flake * 0.5), 0, 1)
+    plate_col = ramp(plate_val, [(0, plate_dark), (1, plate_light)])
+    plate_col *= (0.72 + 0.28 * dome + 0.12 * (layers - 0.5))[..., None]
     crack_col = np.array(crack, dtype=np.float64)
-    col = crack_col * (1 - t) + plate_col * t
-    col *= (0.9 + 0.2 * flakes)[..., None]
-    smooth = 0.10 + 0.1 * h
-    return to_img(col), h, smooth
+    col = plate_col * (1 - crackmask[..., None]) + crack_col * crackmask[..., None]
+    h = np.clip((1 - crackmask) * (0.45 + 0.3 * dome + 0.25 * flakes), 0, 1)
+    return to_img(col), h, 0.10 + 0.1 * h
 
 
 def bark_fibrous(seed, dark, mid, light, freq=14, stretch=14.0):
@@ -596,10 +596,10 @@ SPECIES = {
     "maple": dict(bark=lambda: bark_furrowed(13, (60, 56, 52), (108, 102, 94), (150, 144, 134), moss=0.15, furrow_freq=10, depth=0.6),
                   end=((186, 150, 104), (214, 184, 136), (96, 90, 84)), planks=((206, 168, 120), (160, 124, 84)),
                   leaves=lambda: leaves_broad(103, "maple", [(70, 112, 30), (84, 126, 36), (60, 98, 28), (110, 130, 40), (150, 120, 40)], 95, (10, 15))),
-    "pine": dict(bark=lambda: bark_plated(14, (30, 22, 18), (96, 64, 46), (150, 104, 74), cells=26, aniso=2.6, flake=0.4),
+    "pine": dict(bark=lambda: bark_plated(14, (34, 25, 20), (98, 66, 48), (146, 102, 72), cells=55, aniso=3.0, flake=0.8),
                  end=((202, 160, 102), (226, 196, 140), (110, 66, 42)), planks=((214, 176, 120), (170, 128, 80)),
                  leaves=lambda: leaves_needles(104, [(44, 76, 34), (54, 88, 38), (38, 66, 30), (62, 92, 44)], "pine")),
-    "spruce": dict(bark=lambda: bark_plated(15, (30, 24, 22), (84, 66, 56), (124, 104, 90), cells=46, aniso=1.4, flake=0.6),
+    "spruce": dict(bark=lambda: bark_plated(15, (36, 30, 27), (86, 70, 60), (122, 104, 92), cells=110, aniso=1.6, flake=1.0),
                    end=((176, 136, 90), (204, 170, 120), (70, 56, 48)), planks=((150, 108, 70), (104, 74, 46)),
                    leaves=lambda: leaves_needles(105, [(30, 58, 40), (38, 70, 48), (26, 50, 36), (44, 76, 58)], "spruce")),
     "cedar": dict(bark=lambda: bark_fibrous(16, (54, 36, 30), (124, 88, 70), (168, 136, 116), freq=11, stretch=12.0),
