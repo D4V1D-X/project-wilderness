@@ -1,0 +1,118 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.10.5
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+
+> Task :runServer
+[12:41:46] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.16.10
+[12:41:46] [main/INFO] (FabricLoader) Loading 43 mods:
+	- fabric-api 0.105.0+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.68+b559734419
+	- fabric-biome-api-v1 13.0.29+5bd9f1bc19
+	- fabric-block-api-v1 1.0.22+0af3f5a719
+	- fabric-block-view-api-v2 1.0.10+6573ed8c19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.16+b559734419
+	- fabric-convention-tags-v1 2.0.23+7f945d5b19
+	- fabric-convention-tags-v2 2.8.0+9d22c5fd19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.1.28+1daea21519
+	- fabric-data-generation-api-v1 20.2.20+16c4ae2519
+	- fabric-dimensions-v1 4.0.0+6fc22b9919
+	- fabric-entity-events-v1 1.7.0+2122d82819
+	- fabric-events-interaction-v0 0.7.13+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.4+6fc22b9919
+	- fabric-item-api-v1 11.1.0+d5debaed19
+	- fabric-item-group-api-v1 4.1.5+3fc0e55219
+	- fabric-lifecycle-events-v1 2.3.12+6c1df36019
+	- fabric-loot-api-v2 3.0.14+3f89f5a519
+	- fabric-loot-api-v3 1.0.2+3f89f5a519
+	- fabric-message-api-v1 6.0.13+6573ed8c19
+	- fabric-networking-api-v1 4.3.0+c7469b2119
+	- fabric-object-builder-api-v1 15.2.0+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.13+6508971219
+	- fabric-registry-sync-v0 5.1.3+60c3209b19
+	- fabric-rendering-data-attachment-v1 0.3.48+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.3.0+8dc279b119
+	- fabric-resource-loader-v0 1.3.0+5659912919
+	- fabric-screen-handler-api-v1 1.3.87+b559734419
+	- fabric-transfer-api-v1 5.3.0+d831205f19
+	- fabric-transitive-access-wideners-v1 6.1.0+1daea21519
+	- fabricloader 0.16.10
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.4.1
+	- wilderness 0.1.0
+[12:41:46] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.4+mixin.0.8.7/6a12aacc794f1078458433116e9ed42c1cc98096/sponge-mixin-0.15.4+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[12:41:46] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[12:41:46] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[12:41:47] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[12:41:54] [main/ERROR] (Minecraft) No data fixer registered for falling_tree
+[12:41:54] [main/ERROR] (Minecraft) No data fixer registered for deer
+[12:41:54] [main/ERROR] (Minecraft) No data fixer registered for bear
+[12:41:54] [main/INFO] (Project Wilderness) Project Wilderness initialized
+[12:41:55] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12:41:56] [main/INFO] (Minecraft) No existing world data, creating new world
+[12:41:57] [main/INFO] (Minecraft) Loaded 1307 recipes
+[12:41:57] [main/INFO] (Minecraft) Loaded 1399 advancements
+[12:41:57] [main/INFO] (BiomeModificationImpl) Applied 149 biome modifications to 53 of 64 new biomes in 19.89 ms
+[12:41:57] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[12:41:57] [Server thread/INFO] (Minecraft) Loading properties
+[12:41:57] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[12:41:57] [Server thread/INFO] (Minecraft) Generating keypair
+[12:41:58] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25565
+[12:41:58] [Server thread/INFO] (Minecraft) Using epoll channel type
+[12:41:58] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12:41:58] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[12:41:58] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12:41:58] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[12:41:58] [Server thread/INFO] (Minecraft) Preparing level "world"
+[12:42:04] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[12:42:04] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 2%
+[12:42:04] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 2%
+[12:42:05] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 2%
+[12:42:05] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 2%
+[12:42:06] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 18%
+[12:42:06] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 18%
+[12:42:07] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 18%
+[12:42:07] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 51%
+[12:42:08] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 51%
+[12:42:08] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 53%
+[12:42:08] [Server thread/INFO] (Minecraft) Time elapsed: 4639 ms
+[12:42:08] [Server thread/INFO] (Minecraft) Done (10.668s)! For help, type "help"
+[12:42:14] [Server thread/INFO] (Project Wilderness) [smoketest] minecraft:forest at 512 63 512 (5895 ms): {other=1, plants=50, floor=151, fir=225}
+[12:42:20] [Server thread/INFO] (Project Wilderness) [smoketest] minecraft:old_growth_spruce_taiga at 1536 85 1248 (5846 ms): {other=7, plants=138, floor=332, fir=475}
+[12:42:24] [Server thread/INFO] (Project Wilderness) [smoketest] minecraft:taiga at 1440 120 1248 (3941 ms): {other=2, plants=135, floor=307, fir=629}
+[12:42:29] [Server thread/INFO] (Project Wilderness) [smoketest] minecraft:birch_forest at 416 71 736 (4651 ms): {other=6, plants=159, floor=492, fir=665}
+[12:42:33] [Server thread/INFO] (Project Wilderness) [smoketest] minecraft:dark_forest at 384 64 928 (4511 ms): {other=2, plants=112, floor=325, fir=486}
+[12:42:38] [Server thread/INFO] (Project Wilderness) [smoketest] minecraft:jungle at -736 64 -160 (4725 ms): {other=4, plants=32, floor=153, fir=182}
+[12:42:38] [Server thread/INFO] (Project Wilderness) [smoketest] RESULT OK
+[12:42:38] [Server thread/INFO] (Minecraft) Stopping server
+[12:42:38] [Server thread/INFO] (Minecraft) Saving players
+[12:42:38] [Server thread/INFO] (Minecraft) Saving worlds
+[12:42:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:42:43] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:42:43] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:42:43] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[12:42:43] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:42:43] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:42:43] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/smoke-1796388100084.json
+
+BUILD SUCCESSFUL in 1m 7s
+6 actionable tasks: 4 executed, 2 up-to-date

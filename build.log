@@ -1,0 +1,56 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.10.5
+:remapping 50 mods from modImplementation (java-api)
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+
+> Task :compileClientJava
+/home/runner/work/project-wilderness/project-wilderness/src/client/java/com/projectwilderness/client/render/FallingTreeRenderer.java:70: warning: [deprecation] LOCATION_BLOCKS in TextureAtlas has been deprecated
+        return TextureAtlas.LOCATION_BLOCKS;
+                           ^
+/home/runner/work/project-wilderness/project-wilderness/src/client/java/com/projectwilderness/client/model/FirModelPlugin.java:179: warning: [deprecation] LOCATION_BLOCKS in TextureAtlas has been deprecated
+            TextureAtlasSprite bark = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, BARK));
+                                                                             ^
+/home/runner/work/project-wilderness/project-wilderness/src/client/java/com/projectwilderness/client/model/FirModelPlugin.java:180: warning: [deprecation] LOCATION_BLOCKS in TextureAtlas has been deprecated
+            TextureAtlasSprite branches = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, foliage));
+                                                                                 ^
+/home/runner/work/project-wilderness/project-wilderness/src/client/java/com/projectwilderness/client/model/FirModelPlugin.java:181: warning: [deprecation] LOCATION_BLOCKS in TextureAtlas has been deprecated
+            TextureAtlasSprite billboard = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, billboardId));
+                                                                                  ^
+/home/runner/work/project-wilderness/project-wilderness/src/client/java/com/projectwilderness/client/model/FirLodModel.java:42: warning: [removal] bakedModelConsumer() in RenderContext has been deprecated and marked for removal
+        context.bakedModelConsumer().accept(lods[Math.min(lod, lods.length - 1)], state);
+               ^
+5 warnings
+
+> Task :processClientResources NO-SOURCE
+> Task :jar
+> Task :clientClasses
+> Task :compileTestJava NO-SOURCE
+> Task :processIncludeJars
+> Task :sourcesJar
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :remapJar
+> Task :remapSourcesJar
+> Task :assemble
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796388063721.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/project-wilderness/project-wilderness/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 36s
+8 actionable tasks: 8 executed
