@@ -2,8 +2,7 @@ package com.projectwilderness.worldgen;
 
 import com.mojang.serialization.Codec;
 import com.projectwilderness.WildernessMod;
-import com.projectwilderness.tree.TreeGenerator;
-import com.projectwilderness.tree.TreeSpecies;
+import com.projectwilderness.block.FirTreeBlock;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -58,7 +57,6 @@ public class ForestTreesFeature extends Feature<NoneFeatureConfiguration> {
         int cx = origin.getX() >> 4 << 4;
         int cz = origin.getZ() >> 4 << 4;
         Noise2D n = noise(level, 1);
-        Noise2D speciesNoise = noise(level, 2);
         BoundingBox box = writableBox(level, origin);
 
         ForestProfile center = profileAt(level, cx + 8, cz + 8);
@@ -84,12 +82,9 @@ public class ForestTreesFeature extends Feature<NoneFeatureConfiguration> {
             if (random.nextDouble() > Math.min(1.0, local)) {
                 continue;
             }
-            double patch = speciesNoise.fbm(x / 48.0, z / 48.0, 2);
-            TreeSpecies species = p.pick(random, patch);
-            double minDist = species.isConifer() ? 3.0 : 4.5;
-            if (species == TreeSpecies.REDWOOD) {
-                minDist = 7;
-            }
+            // every tree is one of the 3D fir models: mostly large, some medium (younger) trees
+            boolean young = random.nextDouble() < 0.28;
+            double minDist = young ? 3.5 : 5.5;
             boolean crowded = false;
             for (BlockPos q : placed) {
                 double dx = q.getX() - x, dz = q.getZ() - z;
@@ -104,31 +99,11 @@ public class ForestTreesFeature extends Feature<NoneFeatureConfiguration> {
             int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
             BlockPos base = new BlockPos(x, y, z);
             BlockState ground = level.getBlockState(base.below());
-            if (!ground.is(BlockTags.DIRT) || !level.getFluidState(base).isEmpty()) {
+            if (!ground.is(BlockTags.DIRT) && !ground.is(BlockTags.SAND) || !level.getFluidState(base).isEmpty()) {
                 continue;
             }
-            double roll = random.nextDouble();
-            TreeGenerator.Form form;
-            double scale = p.scale() * (0.85 + random.nextDouble() * 0.3);
-            if (roll < p.snagChance()) {
-                form = TreeGenerator.Form.SNAG;
-            } else if (roll < p.snagChance() + 0.22) {
-                form = TreeGenerator.Form.YOUNG;
-                scale = 0.3 + random.nextDouble() * 0.3;
-            } else {
-                form = TreeGenerator.Form.MATURE;
-            }
-            if ((species == TreeSpecies.SPRUCE || species == TreeSpecies.PINE) && form != TreeGenerator.Form.SNAG
-                    && random.nextDouble() < WildernessMod.CONFIG.firModelShare) {
-                // full 3D fir model: large trees for mature picks, medium for young ones
-                int idx = form == TreeGenerator.Form.YOUNG ? 3 + random.nextInt(3) : random.nextInt(3);
-                if (com.projectwilderness.registry.ModBlocks.FIR_TREES.get(idx).placeTree(level, base, box)) {
-                    placed.add(base);
-                    any = true;
-                    continue;
-                }
-            }
-            if (TreeGenerator.place(level, base, species, random, scale, form, box) > 0) {
+            FirTreeBlock fir = FirTreeBlock.pick(young ? FirTreeBlock.MEDIUM : FirTreeBlock.LARGE, random);
+            if (fir.placeTree(level, base, box, random.nextInt(4))) {
                 placed.add(base);
                 any = true;
             }

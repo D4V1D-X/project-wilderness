@@ -23,6 +23,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class FirTreeBlock extends Block {
     public static final IntegerProperty SLICE = IntegerProperty.create("slice", 0, 15);
+    /** Model rotation in 90 degree steps, so 9 meshes give 36 distinct trees. */
+    public static final IntegerProperty ROT = IntegerProperty.create("rot", 0, 3);
     private static final ConcurrentHashMap<Integer, VoxelShape> SHAPES = new ConcurrentHashMap<>();
 
     private final int tree;
@@ -30,11 +32,20 @@ public class FirTreeBlock extends Block {
     public FirTreeBlock(int tree, Properties properties) {
         super(properties);
         this.tree = tree;
-        registerDefaultState(stateDefinition.any().setValue(SLICE, 0));
+        registerDefaultState(stateDefinition.any().setValue(SLICE, 0).setValue(ROT, 0));
     }
 
     public int tree() {
         return tree;
+    }
+
+    public static final int[] LARGE = {0, 1, 2};
+    public static final int[] MEDIUM = {3, 4, 5};
+    public static final int[] SMALL = {6, 7, 8};
+
+    /** Picks a fir model from a size class. */
+    public static FirTreeBlock pick(int[] sizeClass, net.minecraft.util.RandomSource random) {
+        return com.projectwilderness.registry.ModBlocks.FIR_TREES.get(sizeClass[random.nextInt(sizeClass.length)]);
     }
 
     public int slices() {
@@ -43,7 +54,7 @@ public class FirTreeBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(SLICE);
+        builder.add(SLICE, ROT);
     }
 
     @Override
@@ -85,6 +96,10 @@ public class FirTreeBlock extends Block {
 
     /** Places a whole tree as a column of slices. Returns false (placing nothing) if the column is blocked. */
     public boolean placeTree(LevelAccessor level, BlockPos base, net.minecraft.world.level.levelgen.structure.BoundingBox writable) {
+        return placeTree(level, base, writable, Math.floorMod((int) base.asLong() * 31 + base.getX(), 4));
+    }
+
+    public boolean placeTree(LevelAccessor level, BlockPos base, net.minecraft.world.level.levelgen.structure.BoundingBox writable, int rot) {
         int n = slices();
         if (base.getY() + n >= level.getMaxBuildHeight()) {
             return false;
@@ -100,7 +115,7 @@ public class FirTreeBlock extends Block {
             }
         }
         for (int i = 0; i < n; i++) {
-            level.setBlock(base.above(i), defaultBlockState().setValue(SLICE, i), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            level.setBlock(base.above(i), defaultBlockState().setValue(SLICE, i).setValue(ROT, rot & 3), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
         BlockPos below = base.below();
         if (level.getBlockState(below).is(Blocks.GRASS_BLOCK)) {

@@ -37,7 +37,7 @@ public final class SmokeTest {
     }
 
     private static final List<ResourceKey<Biome>> TARGETS = List.of(Biomes.FOREST, Biomes.OLD_GROWTH_SPRUCE_TAIGA,
-            Biomes.TAIGA, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.OLD_GROWTH_PINE_TAIGA);
+            Biomes.TAIGA, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST, Biomes.JUNGLE);
 
     public static void register() {
         if (!Boolean.getBoolean("wilderness.smoketest")) {
@@ -73,7 +73,7 @@ public final class SmokeTest {
                 spots.add(target.location().getPath() + " " + c.getX() + " " + y + " " + c.getZ());
                 WildernessMod.LOGGER.info("[smoketest] {} at {} {} {} ({} ms): {}", target.location(), c.getX(), y, c.getZ(),
                         System.currentTimeMillis() - t0, counts);
-                if (counts.getOrDefault("branch", 0) + counts.getOrDefault("log", 0) == 0) {
+                if (counts.getOrDefault("fir", 0) == 0) {
                     WildernessMod.LOGGER.error("[smoketest] no realistic trees generated in {}", target.location());
                     ok = false;
                 }
@@ -97,7 +97,9 @@ public final class SmokeTest {
                 for (int y = Math.max(minY, top - 70); y <= top; y++) {
                     BlockState s = chunk.getBlockState(m.set(x, y, z));
                     String key = null;
-                    if (s.getBlock() instanceof BranchBlock) {
+                    if (s.getBlock() instanceof com.projectwilderness.block.FirTreeBlock) {
+                        key = "fir";
+                    } else if (s.getBlock() instanceof BranchBlock) {
                         key = "branch";
                     } else if (s.getBlock() instanceof WildLeavesBlock) {
                         key = "leaves";

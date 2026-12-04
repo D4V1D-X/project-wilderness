@@ -3,6 +3,7 @@ package com.projectwilderness.worldgen;
 import com.mojang.serialization.Codec;
 import com.projectwilderness.WildernessMod;
 import com.projectwilderness.block.BranchBlock;
+import com.projectwilderness.block.FirTreeBlock;
 import com.projectwilderness.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -91,16 +92,15 @@ public class ForestFloorFeature extends Feature<NoneFeatureConfiguration> {
                 if (!above.isAir() || snowy) {
                     continue;
                 }
-                // young firs (3D models) scattered through conifer undergrowth
-                if (p.floor() == ForestProfile.Floor.CONIFER && h2 > 0.993 - 0.004 * cover && WildernessMod.CONFIG.firModelShare > 0) {
-                    var fir = com.projectwilderness.registry.ModBlocks.FIR_TREES.get(6 + (int) (h * 3) % 3);
-                    if (fir.placeTree(level, mp.immutable(), null)) {
-                        any = true;
-                        continue;
-                    }
-                }
                 BlockState plant = choosePlant(p, shade, moist, patchy, h, h2, cover);
                 if (plant == null) {
+                    continue;
+                }
+                if (plant.is(ModBlocks.UNDERGROWTH_BUSH) || plant.is(ModBlocks.BLUEBERRY_BUSH)) {
+                    // bushes are the small 3D fir models
+                    if (FirTreeBlock.pick(FirTreeBlock.SMALL, ctx.random()).placeTree(level, mp.immutable(), null, ctx.random().nextInt(4))) {
+                        any = true;
+                    }
                     continue;
                 }
                 if (plant.getBlock() instanceof DoublePlantBlock) {
@@ -183,6 +183,16 @@ public class ForestFloorFeature extends Feature<NoneFeatureConfiguration> {
             BlockState s = level.getBlockState(m);
             if (s.getBlock() instanceof LeavesBlock || s.getBlock() instanceof BranchBlock || s.is(BlockTags.LOGS)) {
                 count++;
+            }
+        }
+        // 3D fir trees: their canopy is mesh, not blocks, so count nearby fir trunks instead
+        for (int dx = -4; dx <= 4; dx += 2) {
+            for (int dz = -4; dz <= 4; dz += 2) {
+                m.set(x + dx, y + 2, z + dz);
+                BlockState s = level.getBlockState(m);
+                if (s.getBlock() instanceof FirTreeBlock fir && fir.slices() > 2) {
+                    count += (Math.abs(dx) + Math.abs(dz) <= 4) ? 3 : 2;
+                }
             }
         }
         // also look slightly to the sides so edges of crowns count as shade

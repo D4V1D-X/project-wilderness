@@ -88,9 +88,10 @@ def leaf_templates():
 
     shell = {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: face("#leaves") for d in DIRS}}
     variants = {
-        "leaf_cluster_a": [shell, plane(45), plane(-45), plane(0, tilt=22.5)],
-        "leaf_cluster_b": [shell, plane(22.5, -2, 17), plane(-45, 0, 18), plane(0, tilt=-22.5)],
-        "leaf_cluster_c": [shell, plane(45, 1, 19), plane(-45, -3, 15), plane(0, tilt=22.5, ext=4)],
+        # no cube shell: only crossed and tilted leaf cards, so foliage never reads as a cube
+        "leaf_cluster_a": [plane(45), plane(-45), plane(22.5, 1, 15), plane(0, tilt=22.5), plane(0, tilt=-22.5)],
+        "leaf_cluster_b": [plane(22.5, -2, 17), plane(-45, 0, 18), plane(-22.5, 2, 16), plane(0, tilt=-22.5), plane(0, tilt=22.5, ext=5)],
+        "leaf_cluster_c": [plane(45, 1, 19), plane(-45, -3, 15), plane(0, 0, 16), plane(0, tilt=22.5, ext=4), plane(0, tilt=-22.5, ext=3)],
     }
     for name, els in variants.items():
         write(f"{A}/models/block/template/{name}.json",
@@ -410,7 +411,8 @@ def main():
     ground_blocks()
     vanilla_overrides()
     for i in range(9):
-        write(f"{A}/blockstates/fir_tree_{i}.json", {"variants": {f"slice={k}": {"model": f"wilderness:block/fir_tree_{i}_s{k}"} for k in range(16)}})
+        write(f"{A}/blockstates/fir_tree_{i}.json", {"variants": {f"rot={r},slice={k}": {"model": f"wilderness:block/fir_tree_{i}_s{k}", "y": r * 90}
+                                                                  for k in range(16) for r in range(4)}})
     tags()
     worldgen()
     particles()

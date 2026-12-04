@@ -17,9 +17,9 @@ Download the latest JAR from the repository's **Actions** tab (artifact `project
 
 | Area | What you get |
 |---|---|
-| Trees | 7 species with their own growth algorithms (oak, birch, maple, pine, spruce, cedar, redwood) plus dead snags, fallen trunks, young trees and saplings. Tapered trunks and branches (1–7 px radius) instead of 1×1 columns, multi-block lobed trunks for giants, root flares, broken stubs, overhanging foliage clusters. |
-| 3D firs | 9 full-mesh fir trees (large, medium, small) with LOD0–LOD2, from LOLIPOP's CC BY 4.0 pack. Sliced per block so they are culled, lit and shadowed like terrain; trunk-only collision; sway in the wind. |
-| Forests | Replaces vanilla trees in 17 overworld biomes. Density noise creates thickets, open woodland and clearings; species form groves with soft transitions. Fallen logs, mossy half-buried boulders. |
+| Trees | Every tree in the world is a full 3D model: 9 fir trees (large, medium, small) from LOLIPOP's CC BY 4.0 pack, each randomly rotated (36 looks). Small firs are the bushes. No cube foliage anywhere. Sliced per block so they are culled, lit and shadowed like terrain; trunk-only collision; branches sway in the wind. |
+| Tree LOD | Real distance-based detail: each chunk section is meshed at LOD0 (near) → LOD1 → LOD2 → LOD3 billboards (far) and re-meshed when you move into another distance band. "Tree Detail Distance" (Low/High/Ultra) scales the bands. |
+| Forests | Replaces vanilla trees in every tree-bearing overworld biome. Density noise creates thickets, open woodland and clearings. More model packs (oak, birch, bushes...) can be added through `tools/gen_fir_models.py`. |
 | Ground | Leaf/needle litter, moss, soil and mud blocks; ferns, undergrowth, blueberry bushes, mushrooms, wood sorrel, twigs, pebbles, rocks; fuller 4-plane grass; 128 px textures with LabPBR normal/specular maps throughout. |
 | Lighting (shader pack) | Soft filtered sun shadows, contact shadows, SSAO, leaf/grass subsurface scattering, volumetric sun shafts, analytic sky with sunsets, stars and procedural clouds, height/distance/morning fog, wet surfaces and puddles in rain, water waves, Fresnel reflections, screen-space reflections, sun glints, underwater fog, waving vegetation, bloom, auto-exposure, filmic tonemapping. Presets: LOW, MEDIUM, HIGH, ULTRA, CINEMATIC. |
 | Felling | Chop the trunk with an axe and the whole tree topples away from you (synced in multiplayer), lands as a fallen log, scatters sticks/saplings and crushes what it hits. Sneak to chop single blocks. Player-built log structures are never felled. |
@@ -46,10 +46,9 @@ biomes and checks the output, then a software-rendered client with Iris that cap
 (published with the JAR on the `ci-output` branch).
 
 ## Honest limitations
-- Minecraft is still a voxel engine: terrain stays block-based, and canopies of the procedural species are made of
-  (soft, overhanging) leaf blocks. The 3D fir models show how far real meshes can go; more species can be added the same way.
-- Distant trees use the same geometry as near ones (there is no per-distance LOD inside chunk meshes); the
-  3D Tree Detail setting picks one LOD globally. Distant Horizons is a good companion for far terrain.
+- Minecraft is still a voxel engine: terrain stays block-based. Trees and bushes are meshes, but until more model
+  packs are added every biome (including jungle and savanna) grows firs.
+- The procedural tree species (oak, birch, maple, ...) are still in the code and creative tab but no longer generate.
 - Not yet implemented: building/snapping system, custom first-person animations, birds/fish/squirrel entities
   (vanilla rabbits, foxes, wolves and fish still spawn).
 

@@ -53,7 +53,6 @@ public class WildernessSettingsScreen extends Screen {
                     cfg.preset = WildernessConfig.Preset.CUSTOM;
                 }));
         ly += 24;
-        ly = slider(left, ly, colW, "fir_share", 0, 1, () -> cfg.firModelShare, v -> cfg.firModelShare = v);
         ly = toggle(left, ly, colW, "replace_vanilla_trees", () -> cfg.replaceVanillaTrees, v -> cfg.replaceVanillaTrees = v);
         ly = toggle(left, ly, colW, "install_shaders", () -> cfg.installShaderPack, v -> cfg.installShaderPack = v);
 
@@ -112,7 +111,7 @@ public class WildernessSettingsScreen extends Screen {
         cfg.save();
         minecraft.setScreen(parent);
         if (cfg.treeModelLod != lodAtOpen) {
-            minecraft.reloadResourcePacks();
+            com.projectwilderness.client.model.FirLodTracker.invalidateAll();
         }
     }
 }

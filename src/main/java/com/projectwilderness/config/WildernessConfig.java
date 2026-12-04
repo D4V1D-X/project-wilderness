@@ -44,8 +44,6 @@ public class WildernessConfig {
     public boolean replaceVanillaTrees = true;
     /** 3D fir model detail: 0 = LOD0 (full), 1 = LOD1, 2 = LOD2. Applied on resource reload. */
     public int treeModelLod = 1;
-    /** Share of conifer trees that use the full 3D fir models. */
-    public double firModelShare = 0.4;
     // visuals
     public double leafParticles = 1.0;
     public boolean atmosphericFog = true;
@@ -111,7 +109,6 @@ public class WildernessConfig {
         fogStrength = clamp(fogStrength, 0, 2);
         ambientVolume = clamp(ambientVolume, 0, 1);
         treeModelLod = Math.max(0, Math.min(2, treeModelLod));
-        firModelShare = clamp(firModelShare, 0, 1);
     }
 
     private static double clamp(double v, double lo, double hi) {

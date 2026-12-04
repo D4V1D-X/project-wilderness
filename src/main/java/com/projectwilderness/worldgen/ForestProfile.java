@@ -62,6 +62,16 @@ public record ForestProfile(double treesPerChunk, double scale, List<Weighted> s
                 0.35, 0.5, 0.0, 0.8, Floor.SWAMP, 0.3));
         put(Biomes.SNOWY_PLAINS, new ForestProfile(0.15, 0.9, List.of(w(TreeSpecies.SPRUCE, 100)),
                 0.1, 0.02, 0.05, 0.1, Floor.OPEN, 0.9));
+        // until model packs for these biomes exist, they get (sparser) fir woodland instead of cube trees
+        put(Biomes.JUNGLE, new ForestProfile(7, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 1.3, Floor.MIXED, 0.15));
+        put(Biomes.SPARSE_JUNGLE, new ForestProfile(3, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 1.0, Floor.MIXED, 0.4));
+        put(Biomes.SAVANNA, new ForestProfile(0.6, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 0.2, Floor.OPEN, 0.8));
+        put(Biomes.SAVANNA_PLATEAU, new ForestProfile(0.6, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 0.2, Floor.OPEN, 0.8));
+        put(Biomes.WINDSWEPT_SAVANNA, new ForestProfile(0.5, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 0.2, Floor.OPEN, 0.8));
+        put(Biomes.WOODED_BADLANDS, new ForestProfile(1.5, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 0.2, Floor.OPEN, 0.6));
+        put(Biomes.MANGROVE_SWAMP, new ForestProfile(3, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 0.6, Floor.SWAMP, 0.3));
+        put(Biomes.CHERRY_GROVE, new ForestProfile(4, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 0.6, Floor.BROADLEAF, 0.4));
+        put(Biomes.RIVER, new ForestProfile(0.3, 1.0, List.of(w(TreeSpecies.SPRUCE, 1)), 0, 0, 0, 0.3, Floor.OPEN, 0.8));
         MANAGED = List.copyOf(PROFILES.keySet());
     }
 

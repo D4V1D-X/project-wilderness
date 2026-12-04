@@ -107,7 +107,17 @@ public final class AmbientSoundManager {
                 hits++;
             }
         }
-        float target = Mth.clamp(hits / (samples * 0.22f), 0f, 1f);
+        // 3D fir trees: count trunks around the player (their canopy is a mesh, not blocks)
+        int firs = 0;
+        for (int dx = -12; dx <= 12; dx += 2) {
+            for (int dz = -12; dz <= 12; dz += 2) {
+                m.set(p.getX() + dx, p.getY() + 3, p.getZ() + dz);
+                if (level.getBlockState(m).getBlock() instanceof com.projectwilderness.block.FirTreeBlock) {
+                    firs++;
+                }
+            }
+        }
+        float target = Mth.clamp(hits / (samples * 0.22f) + firs / 10f, 0f, 1f);
         forest = Mth.lerp(0.35f, forest, target);
         int sky = level.getBrightness(LightLayer.SKY, p.above());
         openSky = Mth.lerp(0.4f, openSky, Mth.clamp((sky - 4) / 8f, 0f, 1f));

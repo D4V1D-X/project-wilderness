@@ -6,7 +6,7 @@ public final class FirTreeData {
     }
 
     public static final int TREES = 9;
-    public static final int LODS = 3;
+    public static final int LODS = 4;
     /** Number of 1-block slices per tree. */
     public static final int[] SLICES = {15, 15, 13, 7, 6, 10, 2, 2, 2};
     /** 0 = large, 1 = medium, 2 = small */

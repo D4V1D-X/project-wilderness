@@ -1,7 +1,6 @@
 package com.projectwilderness.block;
 
 import com.mojang.serialization.MapCodec;
-import com.projectwilderness.tree.TreeGenerator;
 import com.projectwilderness.tree.TreeSpecies;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -62,7 +61,8 @@ public class WildSaplingBlock extends BushBlock implements BonemealableBlock {
             return;
         }
         level.removeBlock(pos, false);
-        boolean grown = TreeGenerator.growTree(level, pos, species, random, 0.35 + random.nextDouble() * 0.2);
+        boolean grown = FirTreeBlock.pick(random.nextFloat() < 0.7f ? FirTreeBlock.MEDIUM : FirTreeBlock.LARGE, random)
+                .placeTree(level, pos, null, random.nextInt(4));
         if (!grown) {
             level.setBlock(pos, state, 4);
         }

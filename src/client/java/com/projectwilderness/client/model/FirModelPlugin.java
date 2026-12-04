@@ -57,21 +57,23 @@ public final class FirModelPlugin {
         PreparableModelLoadingPlugin.register(FirModelPlugin::load, FirModelPlugin::init);
     }
 
+    /** Key = tree * 8 + lod. All LODs are loaded; the LOD is picked per chunk section by distance. */
     private static CompletableFuture<Map<Integer, TreeMesh>> load(ResourceManager rm, Executor executor) {
         return CompletableFuture.supplyAsync(() -> {
-            int lod = WildernessMod.CONFIG.firLod();
             Map<Integer, TreeMesh> out = new java.util.HashMap<>();
             for (int t = 0; t < FirTreeData.TREES; t++) {
-                ResourceLocation id = WildernessMod.id("meshes/fir_" + t + "_lod" + lod + ".bin");
-                Optional<Resource> res = rm.getResource(id);
-                if (res.isEmpty()) {
-                    WildernessMod.LOGGER.warn("Missing fir mesh {}", id);
-                    continue;
-                }
-                try (InputStream in = res.get().open()) {
-                    out.put(t, read(in));
-                } catch (IOException e) {
-                    WildernessMod.LOGGER.error("Could not read fir mesh {}", id, e);
+                for (int lod = 0; lod < FirTreeData.LODS; lod++) {
+                    ResourceLocation id = WildernessMod.id("meshes/fir_" + t + "_lod" + lod + ".bin");
+                    Optional<Resource> res = rm.getResource(id);
+                    if (res.isEmpty()) {
+                        WildernessMod.LOGGER.warn("Missing fir mesh {}", id);
+                        continue;
+                    }
+                    try (InputStream in = res.get().open()) {
+                        out.put(t * 8 + lod, read(in));
+                    } catch (IOException e) {
+                        WildernessMod.LOGGER.error("Could not read fir mesh {}", id, e);
+                    }
                 }
             }
             return out;
@@ -122,18 +124,23 @@ public final class FirModelPlugin {
             }
             int t = Integer.parseInt(p[0]);
             int k = Integer.parseInt(p[1]);
-            TreeMesh mesh = meshes.get(t);
-            List<Tri> tris = mesh != null && k < mesh.slices().size() ? mesh.slices().get(k) : List.of();
-            return new SliceModel(tris);
+            List<List<Tri>> perLod = new ArrayList<>();
+            for (int lod = 0; lod < FirTreeData.LODS; lod++) {
+                TreeMesh mesh = meshes.get(t * 8 + lod);
+                perLod.add(mesh != null && k < mesh.slices().size() ? mesh.slices().get(k) : List.of());
+            }
+            return new SliceModel(t, perLod);
         });
     }
 
     /** Unbaked model for one slice. */
     static final class SliceModel implements UnbakedModel {
-        private final List<Tri> tris;
+        private final int tree;
+        private final List<List<Tri>> lods;
 
-        SliceModel(List<Tri> tris) {
-            this.tris = tris;
+        SliceModel(int tree, List<List<Tri>> lods) {
+            this.tree = tree;
+            this.lods = lods;
         }
 
         @Override
@@ -149,20 +156,26 @@ public final class FirModelPlugin {
         public BakedModel bake(ModelBaker baker, Function<Material, TextureAtlasSprite> sprites, ModelState state) {
             TextureAtlasSprite bark = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, BARK));
             TextureAtlasSprite branches = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, BRANCHES));
-            List<BakedQuad> quads = new ArrayList<>(tris.size() * 2);
-            for (Tri t : tris) {
-                TextureAtlasSprite s = t.material() == 0 ? bark : branches;
-                quads.add(quad(t.v(), s, false));
-                if (t.material() == 1) {
-                    // needle cards are double sided
-                    quads.add(quad(t.v(), s, true));
-                }
-            }
+            TextureAtlasSprite billboard = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, WildernessMod.id("block/fir_billboard_" + tree)));
             Map<Direction, List<BakedQuad>> culled = new EnumMap<>(Direction.class);
             for (Direction d : Direction.values()) {
                 culled.put(d, List.of());
             }
-            return new SimpleBakedModel(quads, culled, false, true, false, bark, ItemTransforms.NO_TRANSFORMS, ItemOverrides.EMPTY);
+            BakedModel[] baked = new BakedModel[lods.size()];
+            for (int lod = 0; lod < lods.size(); lod++) {
+                List<Tri> tris = lods.get(lod);
+                List<BakedQuad> quads = new ArrayList<>(tris.size() * 2);
+                for (Tri t : tris) {
+                    TextureAtlasSprite s = t.material() == 0 ? bark : t.material() == 1 ? branches : billboard;
+                    quads.add(quad(t.v(), s, false));
+                    if (t.material() != 0) {
+                        // needle cards and billboards are double sided
+                        quads.add(quad(t.v(), s, true));
+                    }
+                }
+                baked[lod] = new SimpleBakedModel(quads, culled, false, true, false, bark, ItemTransforms.NO_TRANSFORMS, ItemOverrides.EMPTY);
+            }
+            return new FirLodModel(baked);
         }
 
         private static BakedQuad quad(float[] v, TextureAtlasSprite sprite, boolean flip) {

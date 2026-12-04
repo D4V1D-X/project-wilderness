@@ -34,7 +34,9 @@ public final class ModWorldgen {
             VegetationPlacements.TREES_TAIGA, VegetationPlacements.TREES_SNOWY, VegetationPlacements.TREES_OLD_GROWTH_PINE_TAIGA,
             VegetationPlacements.TREES_OLD_GROWTH_SPRUCE_TAIGA, VegetationPlacements.TREES_WINDSWEPT_FOREST,
             VegetationPlacements.TREES_WINDSWEPT_HILLS, VegetationPlacements.TREES_GROVE, VegetationPlacements.TREES_MEADOW,
-            VegetationPlacements.TREES_SWAMP);
+            VegetationPlacements.TREES_SWAMP, VegetationPlacements.TREES_JUNGLE, VegetationPlacements.TREES_SPARSE_JUNGLE,
+            VegetationPlacements.TREES_SAVANNA, VegetationPlacements.TREES_WINDSWEPT_SAVANNA, VegetationPlacements.TREES_BADLANDS,
+            VegetationPlacements.TREES_MANGROVE, VegetationPlacements.TREES_CHERRY, VegetationPlacements.TREES_WATER);
 
     private static ResourceKey<PlacedFeature> key(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, WildernessMod.id(name));
@@ -55,7 +57,6 @@ public final class ModWorldgen {
         }
         // The same three features in the same order for every overworld biome keeps the feature order consistent.
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.VEGETAL_DECORATION, PLACED_TREES);
-        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.VEGETAL_DECORATION, PLACED_DEBRIS);
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.VEGETAL_DECORATION, PLACED_FLOOR);
     }
 }
