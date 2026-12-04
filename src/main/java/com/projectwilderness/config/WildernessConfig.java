@@ -42,6 +42,10 @@ public class WildernessConfig {
     public double treeDensity = 1.0;
     public double groundCoverDensity = 1.0;
     public boolean replaceVanillaTrees = true;
+    /** 3D fir model detail: 0 = LOD0 (full), 1 = LOD1, 2 = LOD2. Applied on resource reload. */
+    public int treeModelLod = 1;
+    /** Share of conifer trees that use the full 3D fir models. */
+    public double firModelShare = 0.4;
     // visuals
     public double leafParticles = 1.0;
     public boolean atmosphericFog = true;
@@ -90,6 +94,11 @@ public class WildernessConfig {
         leafParticles = p.leafParticles;
         ambientVolume = p.ambient;
         fogStrength = p.fog;
+        treeModelLod = switch (p) {
+            case LOW, MEDIUM -> 2;
+            case HIGH -> 1;
+            default -> 0;
+        };
     }
 
     public void clamp() {
@@ -101,6 +110,8 @@ public class WildernessConfig {
         leafParticles = clamp(leafParticles, 0, 3);
         fogStrength = clamp(fogStrength, 0, 2);
         ambientVolume = clamp(ambientVolume, 0, 1);
+        treeModelLod = Math.max(0, Math.min(2, treeModelLod));
+        firModelShare = clamp(firModelShare, 0, 1);
     }
 
     private static double clamp(double v, double lo, double hi) {
@@ -119,6 +130,10 @@ public class WildernessConfig {
         } catch (IOException e) {
             WildernessMod.LOGGER.warn("Could not save config", e);
         }
+    }
+
+    public int firLod() {
+        return treeModelLod;
     }
 
     /** Per-leaf-block chance per animate tick to emit a falling leaf. */

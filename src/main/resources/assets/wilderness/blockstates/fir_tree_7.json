@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "slice=0": {
+      "model": "wilderness:block/fir_tree_7_s0"
+    },
+    "slice=1": {
+      "model": "wilderness:block/fir_tree_7_s1"
+    },
+    "slice=2": {
+      "model": "wilderness:block/fir_tree_7_s2"
+    },
+    "slice=3": {
+      "model": "wilderness:block/fir_tree_7_s3"
+    },
+    "slice=4": {
+      "model": "wilderness:block/fir_tree_7_s4"
+    },
+    "slice=5": {
+      "model": "wilderness:block/fir_tree_7_s5"
+    },
+    "slice=6": {
+      "model": "wilderness:block/fir_tree_7_s6"
+    },
+    "slice=7": {
+      "model": "wilderness:block/fir_tree_7_s7"
+    },
+    "slice=8": {
+      "model": "wilderness:block/fir_tree_7_s8"
+    },
+    "slice=9": {
+      "model": "wilderness:block/fir_tree_7_s9"
+    },
+    "slice=10": {
+      "model": "wilderness:block/fir_tree_7_s10"
+    },
+    "slice=11": {
+      "model": "wilderness:block/fir_tree_7_s11"
+    },
+    "slice=12": {
+      "model": "wilderness:block/fir_tree_7_s12"
+    },
+    "slice=13": {
+      "model": "wilderness:block/fir_tree_7_s13"
+    },
+    "slice=14": {
+      "model": "wilderness:block/fir_tree_7_s14"
+    },
+    "slice=15": {
+      "model": "wilderness:block/fir_tree_7_s15"
+    }
+  }
+}

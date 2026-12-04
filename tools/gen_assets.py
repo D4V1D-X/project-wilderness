@@ -409,6 +409,8 @@ def main():
         species_blocks(sp)
     ground_blocks()
     vanilla_overrides()
+    for i in range(9):
+        write(f"{A}/blockstates/fir_tree_{i}.json", {"variants": {f"slice={k}": {"model": f"wilderness:block/fir_tree_{i}_s{k}"} for k in range(16)}})
     tags()
     worldgen()
     particles()

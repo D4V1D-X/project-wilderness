@@ -50,7 +50,7 @@ public final class TreeFeller {
     }
 
     public static boolean isWood(BlockState s) {
-        return s.getBlock() instanceof BranchBlock || s.is(BlockTags.LOGS);
+        return s.getBlock() instanceof BranchBlock || s.is(BlockTags.LOGS) || s.getBlock() instanceof com.projectwilderness.block.FirTreeBlock;
     }
 
     private static boolean isNaturalLeaves(BlockState s) {
@@ -125,7 +125,8 @@ public final class TreeFeller {
                 }
             }
         }
-        if (leaves.size() < 8) {
+        boolean modelTree = level.getBlockState(cut).getBlock() instanceof com.projectwilderness.block.FirTreeBlock;
+        if (leaves.size() < 8 && !modelTree) {
             return false; // no natural canopy: probably a player build
         }
 

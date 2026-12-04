@@ -118,6 +118,16 @@ public class ForestTreesFeature extends Feature<NoneFeatureConfiguration> {
             } else {
                 form = TreeGenerator.Form.MATURE;
             }
+            if ((species == TreeSpecies.SPRUCE || species == TreeSpecies.PINE) && form != TreeGenerator.Form.SNAG
+                    && random.nextDouble() < WildernessMod.CONFIG.firModelShare) {
+                // full 3D fir model: large trees for mature picks, medium for young ones
+                int idx = form == TreeGenerator.Form.YOUNG ? 3 + random.nextInt(3) : random.nextInt(3);
+                if (com.projectwilderness.registry.ModBlocks.FIR_TREES.get(idx).placeTree(level, base, box)) {
+                    placed.add(base);
+                    any = true;
+                    continue;
+                }
+            }
             if (TreeGenerator.place(level, base, species, random, scale, form, box) > 0) {
                 placed.add(base);
                 any = true;

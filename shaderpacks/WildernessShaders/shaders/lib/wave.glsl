@@ -28,6 +28,9 @@ vec3 vegetationWave(vec3 worldPos, float id, vec2 texcoord, vec2 midTexCoord, fl
     if (id == 10013.0) {
         return windOffset(worldPos, topVertex ? 2.2 : 0.9, time, rain);
     }
+    if (id == 10020.0) {
+        return vec3(0.0); // handled with at_midBlock by modelTreeWave()
+    }
     if (id == 10005.0) {
         return windOffset(worldPos, 0.35, time, rain);
     }
@@ -51,4 +54,12 @@ vec3 waterNormal(vec2 p, float time) {
     float hx = waterHeight(p + vec2(e, 0.0), time);
     float hz = waterHeight(p + vec2(0.0, e), time);
     return normalize(vec3(-(hx - h0) / e * 0.32, 1.0, -(hz - h0) / e * 0.32));
+}
+
+// 3D model trees: midBlock is the vertex offset to its block centre (in 1/64 block); vertices far from
+// the trunk axis (branch tips) sway, the trunk stays put. Higher slices sway more.
+vec3 modelTreeWave(vec3 worldPos, vec3 midBlock, float time, float rain) {
+    float r = length(midBlock.xz) / 64.0;
+    float w = smoothstep(0.25, 2.2, r);
+    return windOffset(worldPos, w * 1.3, time, rain);
 }

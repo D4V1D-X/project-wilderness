@@ -91,6 +91,14 @@ public class ForestFloorFeature extends Feature<NoneFeatureConfiguration> {
                 if (!above.isAir() || snowy) {
                     continue;
                 }
+                // young firs (3D models) scattered through conifer undergrowth
+                if (p.floor() == ForestProfile.Floor.CONIFER && h2 > 0.993 - 0.004 * cover && WildernessMod.CONFIG.firModelShare > 0) {
+                    var fir = com.projectwilderness.registry.ModBlocks.FIR_TREES.get(6 + (int) (h * 3) % 3);
+                    if (fir.placeTree(level, mp.immutable(), null)) {
+                        any = true;
+                        continue;
+                    }
+                }
                 BlockState plant = choosePlant(p, shade, moist, patchy, h, h2, cover);
                 if (plant == null) {
                     continue;

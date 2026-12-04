@@ -65,6 +65,9 @@ public final class ModBlocks {
     public static Block DRY_BRANCHES;
     public static Block SMALL_ROCK;
 
+    /** 3D fir tree models (LOLIPOP fir pack), one block type per tree variant. */
+    public static final List<com.projectwilderness.block.FirTreeBlock> FIR_TREES = new ArrayList<>();
+
     public static Block log(TreeSpecies s) {
         return LOGS.get(s);
     }
@@ -142,6 +145,15 @@ public final class ModBlocks {
         WOOD_SORREL = plant("wood_sorrel", 5, SoundType.GRASS);
         DRY_BRANCHES = plant("dry_branches", 3, SoundType.WOOD);
         SMALL_ROCK = plant("small_rock", 5, SoundType.STONE);
+
+        for (int i = 0; i < com.projectwilderness.tree.FirTreeData.TREES; i++) {
+            var fir = new com.projectwilderness.block.FirTreeBlock(i, BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL)
+                    .instrument(NoteBlockInstrument.BASS).strength(2.0f).sound(SoundType.WOOD).noOcclusion().ignitedByLava()
+                    .dynamicShape().pushReaction(PushReaction.BLOCK));
+            Registry.register(BuiltInRegistries.BLOCK, WildernessMod.id("fir_tree_" + i), fir);
+            FIR_TREES.add(fir);
+            CUTOUT_MIPPED.add(fir);
+        }
 
         for (Map.Entry<String, Block> e : ALL.entrySet()) {
             Registry.register(BuiltInRegistries.ITEM, WildernessMod.id(e.getKey()), new BlockItem(e.getValue(), new Item.Properties()));

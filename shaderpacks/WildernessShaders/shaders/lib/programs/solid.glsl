@@ -16,6 +16,7 @@ uniform float rainStrength;
 in vec4 at_tangent;
 in vec3 mc_Entity;
 in vec2 mc_midTexCoord;
+in vec4 at_midBlock;
 
 out vec2 texcoord;
 out vec2 lmcoord;
@@ -44,6 +45,11 @@ void main() {
         vec3 playerPos = (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz;
         vec3 worldPos = playerPos + cameraPosition;
         playerPos += vegetationWave(worldPos, id, texcoord, mc_midTexCoord, frameTimeCounter, rainStrength);
+        viewPos = (gbufferModelView * vec4(playerPos, 1.0)).xyz;
+    }
+    if (id == 10020.0) {
+        vec3 playerPos = (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz;
+        playerPos += modelTreeWave(playerPos + cameraPosition, at_midBlock.xyz, frameTimeCounter, rainStrength);
         viewPos = (gbufferModelView * vec4(playerPos, 1.0)).xyz;
     }
 #endif

@@ -107,6 +107,14 @@ write(f"{D}/recipe/canteen.json", {"type": "minecraft:crafting_shaped", "categor
                                     "result": {"id": "wilderness:canteen", "count": 1}})
 write(f"{D}/recipe/leather_from_hide.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
                                               "ingredients": [{"item": "wilderness:animal_hide"}], "result": {"id": "minecraft:leather", "count": 1}})
+for i in range(9):
+    write(f"{D}/loot_table/blocks/fir_tree_{i}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
+        {"type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": "wilderness:spruce_log", "conditions": [
+                {"condition": "minecraft:block_state_property", "block": f"wilderness:fir_tree_{i}", "properties": {"slice": {"min": "0", "max": "8"}}}]},
+            {"type": "minecraft:item", "name": "minecraft:stick", "functions": [
+                {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]}]}]}]})
+write(f"{DM}/tags/block/mineable/axe.json", {"replace": False, "values": [f"wilderness:fir_tree_{i}" for i in range(9)] + json.load(open(f"{DM}/tags/block/mineable/axe.json"))["values"]})
 write(f"{DM}/tags/block/animals_spawnable_on.json", {"replace": False, "values": [
     "wilderness:leaf_litter", "wilderness:needle_litter", "wilderness:forest_soil", "wilderness:forest_moss"]})
 
@@ -133,10 +141,20 @@ lang = {
     "option.wilderness.temperature": "Body Temperature", "option.wilderness.fatigue": "Fatigue",
     "option.wilderness.injuries": "Bleeding Injuries", "option.wilderness.survival_hud": "Survival HUD",
     "option.wilderness.wildlife": "Wildlife Spawns",
+    "option.wilderness.tree_quality": "3D Tree Detail", "option.wilderness.tree_quality.0": "Ultra (LOD0)",
+    "option.wilderness.tree_quality.1": "High (LOD1)", "option.wilderness.tree_quality.2": "Low (LOD2)",
+    "option.wilderness.fir_share": "3D Fir Trees",
+    "block.wilderness.fir_tree_0": "Large Fir", "block.wilderness.fir_tree_1": "Large Fir", "block.wilderness.fir_tree_2": "Large Fir",
+    "block.wilderness.fir_tree_3": "Fir", "block.wilderness.fir_tree_4": "Fir", "block.wilderness.fir_tree_5": "Fir",
+    "block.wilderness.fir_tree_6": "Young Fir", "block.wilderness.fir_tree_7": "Young Fir", "block.wilderness.fir_tree_8": "Young Fir",
     "subtitles.wilderness.bird": "Bird sings", "subtitles.wilderness.owl": "Owl hoots", "subtitles.wilderness.tree_creak": "Tree creaks",
     "subtitles.wilderness.branch_snap": "Branch snaps", "subtitles.wilderness.chop": "Axe chops", "subtitles.wilderness.tree_fall": "Tree crashes down",
     "subtitles.wilderness.deer": "Deer calls", "subtitles.wilderness.deer_hurt": "Deer hurts", "subtitles.wilderness.bear": "Bear growls",
     "subtitles.wilderness.bear_roar": "Bear roars", "subtitles.wilderness.drink": "Drinking",
 }
 json.dump(lang, open(os.path.join(os.path.dirname(__file__), "lang_extra.json"), "w"), indent=2)
+lp = f"{A}/lang/en_us.json"
+merged = json.load(open(lp)) if os.path.exists(lp) else {}
+merged.update(lang)
+json.dump(dict(sorted(merged.items())), open(lp, "w"), indent=2)
 print("items ok")

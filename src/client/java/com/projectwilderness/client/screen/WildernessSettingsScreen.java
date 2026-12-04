@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Component;
 public class WildernessSettingsScreen extends Screen {
     private final Screen parent;
     private final WildernessConfig cfg = WildernessMod.CONFIG;
+    private final int lodAtOpen = WildernessMod.CONFIG.treeModelLod;
 
     public WildernessSettingsScreen(Screen parent) {
         super(Component.translatable("screen.wilderness.settings"));
@@ -45,6 +46,14 @@ public class WildernessSettingsScreen extends Screen {
         ly = slider(left, ly, colW, "leaf_particles", 0, 3, () -> cfg.leafParticles, v -> cfg.leafParticles = v);
         ly = slider(left, ly, colW, "fog_strength", 0, 2, () -> cfg.fogStrength, v -> cfg.fogStrength = v);
         ly = slider(left, ly, colW, "ambient_volume", 0, 1, () -> cfg.ambientVolume, v -> cfg.ambientVolume = v);
+        addRenderableWidget(CycleButton.<Integer>builder(v -> Component.translatable("option.wilderness.tree_quality." + v))
+                .withValues(2, 1, 0).withInitialValue(cfg.treeModelLod)
+                .create(left, ly, colW, 20, Component.translatable("option.wilderness.tree_quality"), (b, v) -> {
+                    cfg.treeModelLod = v;
+                    cfg.preset = WildernessConfig.Preset.CUSTOM;
+                }));
+        ly += 24;
+        ly = slider(left, ly, colW, "fir_share", 0, 1, () -> cfg.firModelShare, v -> cfg.firModelShare = v);
         ly = toggle(left, ly, colW, "replace_vanilla_trees", () -> cfg.replaceVanillaTrees, v -> cfg.replaceVanillaTrees = v);
         ly = toggle(left, ly, colW, "install_shaders", () -> cfg.installShaderPack, v -> cfg.installShaderPack = v);
 
@@ -102,5 +111,8 @@ public class WildernessSettingsScreen extends Screen {
         cfg.clamp();
         cfg.save();
         minecraft.setScreen(parent);
+        if (cfg.treeModelLod != lodAtOpen) {
+            minecraft.reloadResourcePacks();
+        }
     }
 }

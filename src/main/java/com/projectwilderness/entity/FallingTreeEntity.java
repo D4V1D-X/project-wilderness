@@ -178,6 +178,16 @@ public class FallingTreeEntity extends Entity {
         for (Part p : parts) {
             BlockState s = p.state();
             BlockPos target = hinge.offset(TreeFeller.rotate(p.rel(), fall));
+            if (s.getBlock() instanceof com.projectwilderness.block.FirTreeBlock) {
+                // 3D model trees break apart into logs and sticks where they land
+                int slice = s.getValue(com.projectwilderness.block.FirTreeBlock.SLICE);
+                if (slice % 2 == 0 && slice < 12) {
+                    drops.add(new ItemStack(com.projectwilderness.registry.ModBlocks.log(com.projectwilderness.tree.TreeSpecies.SPRUCE)));
+                }
+                sticks += 2;
+                saplingRolls += 20;
+                continue;
+            }
             if (s.getBlock() instanceof LeavesBlock) {
                 saplingRolls++;
                 if (random.nextFloat() < 0.04f) {
@@ -203,7 +213,7 @@ public class FallingTreeEntity extends Entity {
         // a few saplings and sticks from the crown
         for (int i = 0; i < saplingRolls / 120 + 1; i++) {
             BlockState leaf = parts.get(parts.size() - 1).state();
-            if (random.nextFloat() < 0.6f) {
+            if (random.nextFloat() < 0.6f && leaf.getBlock() instanceof LeavesBlock) {
                 Block.getDrops(leaf, level, hinge, null).forEach(drops::add);
             }
         }

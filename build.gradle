@@ -71,6 +71,7 @@ java {
 }
 
 jar {
+    from("CREDITS.md")
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
     }

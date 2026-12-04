@@ -7,3 +7,5 @@ python3 tools/gen_sounds.py
 python3 tools/gen_entities.py
 python3 tools/gen_assets.py
 python3 tools/gen_items.py
+# 3D fir trees (needs the CC BY 4.0 LOLIPOP pack as .glb; outputs are committed so this is optional)
+if [ -n "$FIR_GLB" ]; then python3 tools/gen_fir_models.py "$FIR_GLB"; fi

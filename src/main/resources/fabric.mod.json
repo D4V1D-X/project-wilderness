@@ -30,5 +30,8 @@
   "suggests": {
     "iris": "*",
     "sodium": "*"
-  }
+  },
+  "contributors": [
+    "LOLIPOP - 3D fir tree models (CC BY 4.0, Sketchfab)"
+  ]
 }

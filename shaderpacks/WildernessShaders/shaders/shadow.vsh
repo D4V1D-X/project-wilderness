@@ -10,6 +10,7 @@ uniform float rainStrength;
 
 in vec3 mc_Entity;
 in vec2 mc_midTexCoord;
+in vec4 at_midBlock;
 
 out vec2 texcoord;
 out vec4 glcolor;
@@ -26,6 +27,11 @@ void main() {
     if (id >= 10001.0 && id <= 10013.0 && id != 10004.0 && id != 10006.0 && id != 10007.0) {
         vec3 playerPos = (shadowModelViewInverse * sv).xyz;
         playerPos += vegetationWave(playerPos + cameraPosition, id, texcoord, mc_midTexCoord, frameTimeCounter, rainStrength);
+        sv = shadowModelView * vec4(playerPos, 1.0);
+    }
+    if (id == 10020.0) {
+        vec3 playerPos = (shadowModelViewInverse * sv).xyz;
+        playerPos += modelTreeWave(playerPos + cameraPosition, at_midBlock.xyz, frameTimeCounter, rainStrength);
         sv = shadowModelView * vec4(playerPos, 1.0);
     }
     gl_Position = gl_ProjectionMatrix * sv;
