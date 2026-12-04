@@ -13,6 +13,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -48,17 +49,50 @@ jobs:
             build/libs/*.jar
             build/libs/*.zip
 
-      # Publishes the build log (and the JAR on success) to the ci-output branch,
-      # so build results can be read with plain git.
+      # ---------------- runtime tests ----------------
+      - name: Server smoke test (world generation)
+        id: smoke
+        if: success() && !contains(github.event.head_commit.message, '[skip-runtime]')
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          cp ci/server.properties run/server.properties
+          timeout 900 ./gradlew runServer --no-daemon -PwildernessTest 2>&1 | tee server.log
+          grep -q "\[smoketest\] RESULT OK" server.log
+
+      - name: Client screenshot test (software rendering)
+        id: shots
+        if: steps.smoke.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          mkdir -p run/saves
+          cp -r run/world run/saves/world
+          cp ci/options.txt run/options.txt
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export MESA_GL_VERSION_OVERRIDE=4.5
+          export MESA_GLSL_VERSION_OVERRIDE=450
+          timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient --no-daemon -PwildernessTest 2>&1 | tee client.log || true
+          ls run/screenshots || true
+
+      # Publishes logs, the JAR and screenshots to the ci-output branch, so results can be read with plain git.
       - name: Publish build output branch
         if: always() && github.event_name == 'push'
         shell: bash
         run: |
           mkdir -p /tmp/out
           cp build.log /tmp/out/ 2>/dev/null || echo "no log" > /tmp/out/build.log
+          cp server.log client.log /tmp/out/ 2>/dev/null || true
+          cp run/logs/latest.log /tmp/out/latest.log 2>/dev/null || true
           cp build/libs/*.jar /tmp/out/ 2>/dev/null || true
           cp build/libs/*.zip /tmp/out/ 2>/dev/null || true
-          echo "${{ github.sha }} ${{ steps.build.outcome }}" > /tmp/out/STATUS
+          mkdir -p /tmp/out/screenshots
+          cp run/screenshots/*.png /tmp/out/screenshots/ 2>/dev/null || true
+          echo "${{ github.sha }} build=${{ steps.build.outcome }} smoke=${{ steps.smoke.outcome }} shots=${{ steps.shots.outcome }}" > /tmp/out/STATUS
           cd /tmp/out
           git init -q -b ci-output
           git config user.name "github-actions"

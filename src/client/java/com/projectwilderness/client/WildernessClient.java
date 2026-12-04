@@ -18,6 +18,7 @@ public class WildernessClient implements ClientModInitializer {
         for (Block b : ModBlocks.CUTOUT_MIPPED) {
             BlockRenderLayerMap.INSTANCE.putBlock(b, RenderType.cutoutMipped());
         }
+        com.projectwilderness.client.dev.AutoScreenshot.register();
         ParticleFactoryRegistry pf = ParticleFactoryRegistry.getInstance();
         pf.register(ModParticles.LEAF_OAK, s -> new FallingLeafParticle.Provider(s, 0x8A7A2E, false));
         pf.register(ModParticles.LEAF_BIRCH, s -> new FallingLeafParticle.Provider(s, 0xC8B848, false));

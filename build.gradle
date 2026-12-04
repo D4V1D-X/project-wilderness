@@ -17,6 +17,22 @@ repositories {
 loom {
     splitEnvironmentSourceSets()
 
+    runs {
+        server {
+            if (project.hasProperty('wildernessTest')) {
+                vmArg "-Dwilderness.smoketest=true"
+            }
+        }
+        client {
+            if (project.hasProperty('wildernessTest')) {
+                vmArg "-Dwilderness.autoshot=true"
+                vmArg "-Dwilderness.autoshot.wait=" + (project.findProperty('shotWait') ?: "35000")
+                vmArg "-Dwilderness.autoshot.spots=" + (project.findProperty('shotSpots') ?: "3")
+                programArgs "--quickPlaySingleplayer", "world", "--width", "1280", "--height", "720"
+            }
+        }
+    }
+
     mods {
         "wilderness" {
             sourceSet sourceSets.main

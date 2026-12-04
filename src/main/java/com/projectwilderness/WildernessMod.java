@@ -26,6 +26,7 @@ public class WildernessMod implements ModInitializer {
         ModParticles.init();
         ModCreativeTab.init();
         ModWorldgen.init();
+        com.projectwilderness.dev.SmokeTest.register();
         LOGGER.info("Project Wilderness initialized");
     }
 }
