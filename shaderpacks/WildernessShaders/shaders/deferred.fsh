@@ -174,6 +174,9 @@ void main() {
     vec3 skyAmb = skyAmbientColor() * pow(lm.y, flatLit ? 1.5 : 2.0) * (flatLit ? 1.0 : (0.75 + 0.25 * wn.y));
     // forest bounce: green-tinted fill under canopy during the day
     skyAmb += vec3(0.10, 0.13, 0.06) * smoothstep(0.05, 0.4, lm.y) * smoothstep(0.0, 0.3, sunDir.y) * (1.0 - lm.y * 0.7) * (1.0 - rainStrength * 0.5);
+    // light bounced and filtered down through a closed canopy: forests are dim, never pitch black by day
+    float dayAmt = smoothstep(-0.05, 0.25, sunDir.y) * (1.0 - rainStrength * 0.4);
+    skyAmb += vec3(0.055, 0.065, 0.045) * dayAmt * smoothstep(0.0, 0.25, lm.y);
     vec3 block = blockLightColor(lm.x);
     vec3 minLight = vec3(0.0035, 0.004, 0.005) * (isEyeInWater == 1 ? 2.0 : 1.0);
     vec3 indirect = (skyAmb + block + minLight) * occlusion;

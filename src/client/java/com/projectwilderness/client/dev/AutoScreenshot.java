@@ -57,6 +57,21 @@ public final class AutoScreenshot {
             SHOTS.add(new Shot(name + "_above", new String[]{
                     String.format("tp @a %d %d %d 45 25", x - 20, y + 28, z - 20)}));
             if (i == 0) {
+                // showcase: 3D fir models and wildlife placed in front of the camera
+                List<String> cmds = new ArrayList<>(List.of("time set 5500", "weather clear"));
+                int[][] firs = {{0, 7, 2}, {3, 4, -4}, {5, 10, -6}, {6, 3, 3}, {1, 13, 5}};
+                for (int[] f : firs) {
+                    int slices = com.projectwilderness.tree.FirTreeData.SLICES[f[0]];
+                    for (int k = 0; k < slices; k++) {
+                        cmds.add(String.format("setblock %d %d %d wilderness:fir_tree_%d[slice=%d]", x + f[1], y + k, z + f[2], f[0], k));
+                    }
+                }
+                cmds.add(String.format("summon wilderness:deer %d %d %d {NoAI:1b,Stag:1b}", x + 4, y, z));
+                cmds.add(String.format("summon wilderness:deer %d %d %d {NoAI:1b}", x + 5, y, z - 2));
+                cmds.add(String.format("summon wilderness:bear %d %d %d {NoAI:1b}", x + 8, y, z + 3));
+                cmds.add(String.format("tp @a %d %.1f %d -90 2", x - 1, y + 1.6, z));
+                SHOTS.add(new Shot(name + "_showcase", cmds.toArray(new String[0])));
+                SHOTS.add(new Shot(name + "_showcase_up", new String[]{String.format("tp @a %d %.1f %d -80 -35", x - 1, y + 1.6, z)}));
                 SHOTS.add(new Shot(name + "_sunset", new String[]{"time set 12400",
                         String.format("tp @a %d %.1f %d 270 -6", x, y + 1.6, z)}));
                 SHOTS.add(new Shot(name + "_rain", new String[]{"time set 6000", "weather rain",

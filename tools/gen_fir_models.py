@@ -212,9 +212,8 @@ def main(path):
             bark = np.concatenate([pw for mat, pw, *_ in mesh_data if mat == "Bark_Mat"])
             low = bark[bark[:, 1] < ymin + 0.3]
             cx, cz = low[:, 0].mean(), low[:, 2].mean()
-            if lod == 0:
-                base = (cx, ymin, cz)
-            bx, by, bz = base
+            # each LOD sits at its own spot in the source scene: centre every LOD on its own trunk
+            bx, by, bz = cx, ymin, cz
             buf = io.BytesIO()
             slices = {}
             for mat, pw, nw, uv, idx in mesh_data:

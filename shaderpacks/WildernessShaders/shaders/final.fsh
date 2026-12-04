@@ -53,7 +53,7 @@ void main() {
 #ifdef AUTO_EXPOSURE
     float eyeSky = float(eyeBrightnessSmooth.y) / 240.0;
     // under a dense canopy or indoors the eye adapts, but never fully - forests stay moody
-    float adapt = mix(1.0, 2.3, (1.0 - eyeSky) * day);
+    float adapt = mix(1.0, 2.8, pow(1.0 - eyeSky, 1.5) * day);
     float nightAdapt = mix(1.8, 1.0, day);
     exposure *= adapt * nightAdapt;
 #endif
